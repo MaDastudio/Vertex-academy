@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertex Engenharia | Construções, Reformas & Vertex Academy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vertex: {
+              red: '#D9381E',
+              redDark: '#B32B15',
+              redBright: '#FF4D30',
+              redLight: '#FDF1EF',
+              charcoal: '#1E2229',
+              chumbo: '#14171D',
+              chumboCard: '#1E232D',
+              chumboBorder: '#2D3442',
+              bg: '#F5F6F8',
+              border: '#E2E6EC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ESTILOS PERSONALIZADOS VERTEX ENGENHARIA & VERTEX ACADEMY (estilos.css)
+       ========================================================================== */
+    :root {
+      --vertex-red: #D9381E;
+      --vertex-red-dark: #B32B15;
+      --vertex-charcoal: #1E2229;
+      --vertex-bg: #F5F6F8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--vertex-bg);
+      color: var(--vertex-charcoal);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Tema Dark Chumbo exclusivo quando a aba Vertex Academy está ativa */
+    body.academy-theme {
+      background-color: #14171D;
+      color: #F3F4F6;
+    }
+
+    /* Padrão sutil de projeto arquitetônico claro no Hero Principal */
+    .architectural-light-grid {
+      background-color: #FFFFFF;
+      background-image: 
+        linear-gradient(rgba(30, 34, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 34, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(217, 56, 30, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 56, 30, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    }
+
+    /* Background arquitetônico sutil para a página dedicada de Planos */
+    .architectural-plans-bg {
+      background-color: #F5F6F8;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(217, 56, 30, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(30, 34, 41, 0.06), transparent 45%),
+        linear-gradient(rgba(30, 34, 41, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 34, 41, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Padrão sutil chumbo para o banner da Vertex Academy */
+    .academy-chumbo-grid {
+      background-color: #14171D;
+      background-image: 
+        radial-gradient(circle at 85% 15%, rgba(217, 56, 30, 0.14), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Transições entre páginas */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estilização customizada do Slider de Orçamento */
+    input[type="range"].vertex-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #DCE1E8;
+      outline: none;
+    }
+
+    input[type="range"].vertex-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #D9381E;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(217, 56, 30, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].vertex-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Pulso suave no botão flutuante do WhatsApp */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Padronização estrita de alinhamento de botões em todas as telas */
+    .btn-uniform {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      line-height: 1.2;
+      text-align: center;
+    }
+  </style>
+</head>
+<body id="app-body" class="font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- ========================================================================
+       CABEÇALHO E NAVEGAÇÃO PRINCIPAL (COR OFICIAL DA LOGO #D9381E)
+       ======================================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-vertex-red text-white border-b border-vertex-redDark shadow-md transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Oficial Replicada em Vetor SVG -->
+        <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0 border-2 border-white/90">
+            <svg viewBox="0 0 100 100" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 14C42.8 14 37 19.6 37 26.5C37 35.4 50 48 50 48C50 48 63 35.4 63 26.5C63 19.6 57.2 14 50 14ZM50 31C47.2 31 45 28.8 45 26C45 23.2 47.2 21 50 21C52.8 21 55 23.2 55 26C55 28.8 52.8 31 50 31Z" fill="#D9381E"/>
+              <line x1="22" y1="53" x2="62" y2="83" stroke="#D9381E" stroke-width="5" stroke-linecap="round"/>
+              <line x1="33" y1="46" x2="73" y2="76" stroke="#D9381E" stroke-width="5" stroke-linecap="round"/>
+              <line x1="78" y1="53" x2="38" y2="83" stroke="#D9381E" stroke-width="5" stroke-linecap="round"/>
+              <line x1="67" y1="46" x2="27" y2="76" stroke="#D9381E" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span id="brand-title" class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+              Vertex Engenharia
+            </span>
+            <span class="inline-block mt-1 bg-white/15 border border-white/25 text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
+              Construções e reformas
+            </span>
+          </div>
+        </button>
+
+        <!-- Menu Desktop (6 Páginas) -->
+        <nav class="hidden xl:flex items-center gap-1" aria-label="Navegação Principal">
+          <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-house"></i> Início
+          </button>
+          <button onclick="navigateTo('especialidades')" data-nav="especialidades" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-compass-drafting"></i> Especialidades
+          </button>
+          <button onclick="navigateTo('planos')" data-nav="planos" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-boxes-stacked"></i> Planos
+          </button>
+          <button onclick="navigateTo('orcamento')" data-nav="orcamento" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Orçamento
+          </button>
+          <button onclick="navigateTo('trabalhe')" data-nav="trabalhe" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-helmet-safety"></i> Vagas
+          </button>
+          <button onclick="navigateTo('academy')" data-nav="academy" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-graduation-cap"></i> Vertex Academy
+          </button>
+        </nav>
+
+        <!-- Ações Rápidas & Botão Mobile -->
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('orcamento')" class="hidden sm:inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-vertex-red text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
+            <span>Orçar Obra</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+
+          <!-- Botão Hambúrguer Mobile/Tablet -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl text-white hover:bg-white/15 focus:outline-none inline-flex items-center justify-center" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Drawer (6 Páginas) -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-vertex-redDark border-t border-white/15 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button onclick="navigateTo('inicio'); toggleMobileMenu()" data-nav="inicio" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-house w-5 text-center"></i> Início
+      </button>
+      <button onclick="navigateTo('especialidades'); toggleMobileMenu()" data-nav="especialidades" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-compass-drafting w-5 text-center"></i> Especialidades
+      </button>
+      <button onclick="navigateTo('planos'); toggleMobileMenu()" data-nav="planos" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-boxes-stacked w-5 text-center"></i> Planos
+      </button>
+      <button onclick="navigateTo('orcamento'); toggleMobileMenu()" data-nav="orcamento" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> Orçamento
+      </button>
+      <button onclick="navigateTo('trabalhe'); toggleMobileMenu()" data-nav="trabalhe" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-helmet-safety w-5 text-center"></i> Vagas
+      </button>
+      <button onclick="navigateTo('academy'); toggleMobileMenu()" data-nav="academy" class="nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-graduation-cap w-5 text-center"></i> Vertex Academy
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL (6 PÁGINAS NAVEGÁVEIS)
+       ======================================================================== -->
+  <main class="flex-grow">
+
+    <!-- ======================================================================
+         PÁGINA 1: INÍCIO (HERO + SOBRE NÓS PORTUGAL + VITRINE INSTAGRAM)
+         ====================================================================== -->
+    <section id="page-inicio" class="page-section active">
+      
+      <!-- HERO SECTION CLARO & LUMINOSO COM BACKGROUND ARQUITETÔNICO -->
+      <div class="architectural-light-grid border-b border-vertex-border relative overflow-hidden">
+        <svg aria-hidden="true" viewBox="0 0 800 520" fill="none" class="pointer-events-none select-none hidden md:block absolute -right-16 top-1/2 -translate-y-1/2 w-[560px] h-auto text-vertex-charcoal/[0.045]">
+          <rect x="90" y="70" width="580" height="380" rx="12" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8" />
+          <line x1="90" y1="250" x2="430" y2="250" stroke="#D9381E" stroke-opacity="0.16" stroke-width="2" />
+          <line x1="430" y1="70" x2="430" y2="450" stroke="currentColor" stroke-width="2" />
+          <path d="M240 250 A 90 90 0 0 1 330 160" stroke="#D9381E" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 4" />
+          <rect x="475" y="115" width="150" height="110" stroke="currentColor" stroke-width="1.5" />
+          <rect x="475" y="265" width="150" height="140" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="430" cy="250" r="6" fill="#D9381E" fill-opacity="0.22" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18 lg:py-22 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight text-vertex-charcoal">
+                Sua obra com <span class="text-vertex-red">alta qualidade</span>, rigor técnico e acabamento impecável.
+              </h1>
+
+              <p class="text-gray-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Trazemos a experiência de grandes obras executadas em <strong>Portugal</strong> diretamente para o seu imóvel no Brasil. Do drywall e sanca iluminada ao porcelanato, alvenaria, elétrica e hidráulica.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-3.5 pt-2 max-w-xl">
+                <button onclick="navigateTo('orcamento')" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold px-6 py-4 rounded-2xl shadow-lg shadow-vertex-red/25 transition text-base">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>Orçar Minha Obra Agora</span>
+                </button>
+                <button onclick="navigateTo('especialidades')" class="btn-uniform w-full bg-white hover:bg-gray-50 text-vertex-charcoal border border-gray-300 font-bold px-6 py-4 rounded-2xl shadow-sm transition text-base">
+                  <i class="fa-solid fa-compass-drafting text-vertex-red"></i>
+                  <span>Nossas Especialidades</span>
+                </button>
+              </div>
+
+              <!-- Indicadores Rápidos -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200 max-w-lg">
+                <div>
+                  <p class="font-display font-extrabold text-2xl sm:text-3xl text-vertex-charcoal">Europa</p>
+                  <p class="text-xs text-gray-500">Experiência em Portugal</p>
+                </div>
+                <div>
+                  <p class="font-display font-extrabold text-2xl sm:text-3xl text-vertex-red">6+</p>
+                  <p class="text-xs text-gray-500">Especialidades técnicas</p>
+                </div>
+                <div>
+                  <p class="font-display font-extrabold text-2xl sm:text-3xl text-vertex-charcoal">RJ</p>
+                  <p class="text-xs text-gray-500">Sede em Teresópolis</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Visual Limpo Estilo Cartão de Visitas -->
+            <div class="lg:col-span-5">
+              <div class="bg-white text-vertex-charcoal rounded-3xl p-6 sm:p-8 shadow-xl shadow-gray-200/80 border border-vertex-border relative">
+                <div class="flex items-center justify-between pb-5 border-b border-gray-100">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-vertex-red flex items-center justify-center shadow-sm shrink-0">
+                      <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none">
+                        <path d="M50 14C42.8 14 37 19.6 37 26.5C37 35.4 50 48 50 48C50 48 63 35.4 63 26.5C63 19.6 57.2 14 50 14ZM50 31C47.2 31 45 28.8 45 26C45 23.2 47.2 21 50 21C52.8 21 55 23.2 55 26C55 28.8 52.8 31 50 31Z" fill="white"/>
+                        <line x1="22" y1="53" x2="62" y2="83" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="33" y1="46" x2="73" y2="76" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="78" y1="53" x2="38" y2="83" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="67" y1="46" x2="27" y2="76" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h2 class="font-display font-bold text-lg leading-tight">Orçamento Sob Medida</h2>
+                      <p class="text-xs text-gray-500">Planejado dentro do seu investimento</p>
+                    </div>
+                  </div>
+                  <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Ativo</span>
+                </div>
+
+                <div class="py-5 space-y-3.5 text-sm">
+                  <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0 mt-0.5 font-bold">1</div>
+                    <p class="text-gray-600"><strong class="text-vertex-charcoal">Envie fotos do local:</strong> Mostre como está o ambiente hoje direto pelo celular.</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0 mt-0.5 font-bold">2</div>
+                    <p class="text-gray-600"><strong class="text-vertex-charcoal">Informe quanto quer investir:</strong> Montamos a melhor solução técnica dentro da sua realidade.</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0 mt-0.5 font-bold">3</div>
+                    <p class="text-gray-600"><strong class="text-vertex-charcoal">Execução padrão europeu:</strong> Equipe qualificada, limpeza e acompanhamento pós-obra.</p>
+                  </div>
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                  <button onclick="navigateTo('orcamento')" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3.5 px-4 rounded-xl transition shadow-sm">
+                    <span>Preencher Ficha de Orçamento</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                  </button>
+                  <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!%20Gostaria%20de%20falar%20sobre%20uma%20reforma." target="_blank" rel="noopener" class="btn-uniform w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold py-3 px-4 rounded-xl transition text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+                    <span>Chamar no WhatsApp (21) 96831-3883</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO: SOBRE NÓS & EXPERIÊNCIA INTERNACIONAL EM PORTUGAL -->
+      <div class="bg-white border-b border-vertex-border py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-2 bg-vertex-redLight text-vertex-red font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                <i class="fa-solid fa-earth-europe"></i>
+                <span>Sobre Nós • Trajetória Internacional</span>
+              </div>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-vertex-charcoal leading-tight">
+                Da engenharia europeia em <span class="text-vertex-red">Portugal</span> para a sua obra no Brasil.
+              </h2>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                A <strong>Vertex Engenharia</strong> nasce com uma bagagem técnica diferenciada: antes de iniciar nossas operações no Brasil, atuamos diretamente em grandes projetos de construção civil e acabamentos de alto padrão no exterior, em <strong>Portugal</strong>.
+              </p>
+              <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                Participamos da construção da <strong>concessionária da Mercedes-Benz</strong> e executamos obras de exigência técnica rigorosa para gigantes europeias como a construtora <strong>Casais</strong> e a <strong>Teaga</strong>. Agora, trazemos essa mesma disciplina, organização e precisão de acabamento para residências e comércios em <strong>Teresópolis e região</strong>.
+              </p>
+
+              <!-- Selos de Experiência -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="p-3.5 rounded-2xl bg-vertex-bg border border-vertex-border flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-car-side"></i>
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-xs sm:text-sm text-vertex-charcoal">Concessionária Mercedes</p>
+                    <p class="text-[11px] text-gray-500">Obra executada em Portugal</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-vertex-bg border border-vertex-border flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-building"></i>
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-xs sm:text-sm text-vertex-charcoal">Grupo Casais</p>
+                    <p class="text-[11px] text-gray-500">Parceria em obras no exterior</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-vertex-bg border border-vertex-border flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-vertex-redLight text-vertex-red flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-xs sm:text-sm text-vertex-charcoal">Obras para Teaga</p>
+                    <p class="text-[11px] text-gray-500">Engenharia e drywall em Portugal</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-vertex-bg border border-vertex-border flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-flag"></i>
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-xs sm:text-sm text-vertex-charcoal">Agora no Brasil</p>
+                    <p class="text-[11px] text-gray-500">Atendimento em Teresópolis - RJ</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Diferenciais de Qualidade -->
+            <div class="lg:col-span-6">
+              <div class="bg-vertex-bg rounded-3xl p-6 sm:p-8 border border-vertex-border space-y-5 relative overflow-hidden">
+                <svg aria-hidden="true" viewBox="0 0 300 300" fill="none" class="pointer-events-none select-none absolute -right-10 -bottom-10 w-56 h-56 text-vertex-charcoal/[0.04]">
+                  <polygon points="150,20 280,250 20,250" stroke="currentColor" stroke-width="2" />
+                  <circle cx="150" cy="170" r="60" stroke="#D9381E" stroke-opacity="0.14" stroke-width="2" />
+                </svg>
+
+                <div class="flex items-center justify-between relative z-10">
+                  <span class="font-display font-bold text-lg text-vertex-charcoal">Por que contratar a Vertex?</span>
+                  <span class="bg-white text-vertex-red border border-vertex-red/20 text-xs font-bold px-3 py-1 rounded-full">Padrão Europeu</span>
+                </div>
+
+                <div class="space-y-4 relative z-10">
+                  <div class="bg-white p-4 rounded-2xl border border-vertex-border flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-vertex-red text-white flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-ruler-combined"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-display font-bold text-sm text-vertex-charcoal">Precisão Técnica em Drywall e Revestimentos</h3>
+                      <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                        Aplicamos as mesmas normas de alinhamento, nivelamento a laser e tratamento de juntas exigidas nas grandes obras comerciais de Portugal.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-2xl border border-vertex-border flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-vertex-red text-white flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-broom"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-display font-bold text-sm text-vertex-charcoal">Canteiro Organizado e Entrega Limpa</h3>
+                      <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                        Respeito total ao seu patrimônio, controle de entulho e cronograma transparente do início ao fim da reforma.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white p-4 rounded-2xl border border-vertex-border flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-vertex-red text-white flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-display font-bold text-sm text-vertex-charcoal">Transparência no Orçamento</h3>
+                      <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                        Você informa o valor que pretende investir e nossa equipe projeta a entrega mais inteligente, sem surpresas no meio da obra.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 pt-2 relative z-10">
+                  <button onclick="navigateTo('especialidades')" class="btn-uniform w-full bg-white hover:bg-gray-50 text-vertex-charcoal border border-gray-300 font-bold py-3 px-4 rounded-xl text-xs transition">
+                    <i class="fa-solid fa-compass-drafting text-vertex-red"></i>
+                    <span>Ver Todas Especialidades</span>
+                  </button>
+                  <button onclick="navigateTo('planos')" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3 px-4 rounded-xl text-xs transition">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Conhecer Planos de Obra</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO: PORTFÓLIO DINÂMICO DO INSTAGRAM (@vertexarquiteturaengenharia) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-vertex-red font-bold text-xs uppercase tracking-widest mb-1">
+              <i class="fa-brands fa-instagram text-base"></i>
+              <span>Direto do nosso Instagram</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl text-vertex-charcoal">Obras & Bastidores Recentes</h2>
+            <p class="text-gray-600 text-sm mt-1">
+              Acompanhe nossos trabalhos reais publicados em <strong>@vertexarquiteturaengenharia</strong> e peça um orçamento parecido com 1 clique.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a href="https://www.instagram.com/vertexarquiteturaengenharia" target="_blank" rel="noopener" class="btn-uniform bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-sm hover:opacity-95 transition">
+              <i class="fa-brands fa-instagram text-base"></i>
+              <span>Seguir no Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Grid de Posts do Instagram (Renderizado via script.js com botões 100% alinhados) -->
+        <div id="instagram-feed-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards injetados pelo JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PÁGINA 2: ESPECIALIDADES (PÁGINA DEDICADA COM OS 6 SERVIÇOS DO CARTÃO)
+         ====================================================================== -->
+    <section id="page-especialidades" class="page-section architectural-plans-bg min-h-[75vh] relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-vertex-red font-bold text-xs uppercase tracking-widest">O Que Fazemos</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-vertex-charcoal mt-2">Especialidades Vertex Engenharia</h1>
+          <p class="text-gray-600 mt-3 text-sm sm:text-base">
+            Serviços executados com rigor técnico europeu, ferramentas profissionais e compromisso com cada detalhe do seu imóvel.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Especialidade 1 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-border-all"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Colocação de pisos, cerâmicas, azulejos e porcelanato</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Assentamento preciso de pisos, azulejos, revestimentos de parede e porcelanatos de grandes formatos com nivelamento a laser e rejuntamento perfeito.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Colocação de pisos, cerâmicas, azulejos e porcelanato')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Especialidade 2 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Tetos e paredes em gesso drywall</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Rebaixamento de teto, divisórias acústicas, sancas abertas e fechadas, cortineiros iluminados e trabalhos detalhados em gesso com padrão europeu.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Tetos e paredes em gesso drywall (sancas, cortineiros)')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Especialidade 3 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-hammer"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Demolição e retirada de entulho</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Remoção segura e controlada de paredes, pisos antigos e revestimentos com ensacamento, organização do canteiro e descarte limpo do entulho.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Demolição e retirada de entulho')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Especialidade 4 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-faucet-drip"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Encanamento e tubulações</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Instalação e manutenção completa de redes hidráulicas de água fria e quente, esgoto, caixas d'água e eliminação de vazamentos ocultos.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Encanamento, tubulações e hidráulica')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Especialidade 5 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-trowel-bricks"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Construções em alvenaria</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Levantamento de muros, paredes estruturais e de vedação, chapisco, emboço, reboco desempenado e regularização precisa de contrapiso.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Construções em alvenaria e reboco')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Especialidade 6 -->
+          <div class="p-7 rounded-3xl bg-white border border-vertex-border shadow-sm hover:shadow-xl hover:border-vertex-red/40 transition flex flex-col justify-between h-full">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-vertex-red text-white flex items-center justify-center text-xl mb-5 shadow-sm">
+                <i class="fa-solid fa-paint-roller"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal">Pintura e reparos</h2>
+              <p class="text-gray-600 text-sm mt-2.5 leading-relaxed">
+                Pintura interna e externa de alto acabamento, aplicação de massa corrida e acrílica, correção de trincas e reparos rápidos residenciais e comerciais.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+              <button onclick="selectSpecialtyAndGo('Pintura e reparos gerais')" class="btn-uniform w-full bg-vertex-bg hover:bg-vertex-red text-vertex-charcoal hover:text-white border border-gray-200 hover:border-vertex-red font-bold py-3 px-4 rounded-xl text-xs transition">
+                <span>Solicitar Orçamento</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PÁGINA 3: PLANOS DE OBRA & REFORMAS (PÁGINA DEDICADA & BACKGROUND)
+         ====================================================================== -->
+    <section id="page-planos" class="page-section architectural-plans-bg min-h-[75vh] relative overflow-hidden">
+      <svg aria-hidden="true" viewBox="0 0 900 400" fill="none" class="pointer-events-none select-none hidden lg:block absolute inset-x-0 top-0 w-full h-72 text-vertex-charcoal/[0.03]">
+        <path d="M0 120 H900 M0 260 H900 M225 0 V400 M450 0 V400 M675 0 V400" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-vertex-red font-bold text-xs uppercase tracking-widest">Soluções Estruturadas</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-vertex-charcoal mt-2">Planos de Obras & Reformas</h1>
+          <p class="text-gray-600 mt-3 text-sm sm:text-base">
+            Escolha um plano base para agilizar seu atendimento ou personalize cada detalhe no nosso formulário de orçamento.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 items-stretch">
+          <!-- Plano 1 -->
+          <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 border border-vertex-border shadow-sm hover:shadow-xl transition flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="bg-gray-100 text-vertex-charcoal text-xs font-bold px-3 py-1 rounded-full">Essencial</span>
+                <i class="fa-solid fa-paint-roller text-vertex-red text-xl"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-vertex-charcoal">Plano Renovação Rápida</h2>
+              <p class="text-gray-500 text-sm mt-2">Ideal para renovar ambientes sem quebra-quebra demorado.</p>
+              
+              <ul class="mt-6 space-y-3 text-sm text-gray-700 border-t border-gray-100 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Pintura completa (paredes e tetos) com massa corrida</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Reparos de trincas, umidade e nivelamento</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Troca de tomadas, interruptores e luminárias</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Revisão hidráulica básica (torneiras e sifões)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-100">
+              <button onclick="selectPackageAndGo('Plano Renovação Rápida (Pintura & Reparos)', 2500)" class="btn-uniform w-full py-3.5 px-4 rounded-xl border-2 border-vertex-charcoal text-vertex-charcoal hover:bg-vertex-charcoal hover:text-white font-bold text-sm transition">
+                <span>Cotar Este Plano</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Plano 2 (Destaque Claro com Borda Terracota) -->
+          <div class="bg-white rounded-3xl p-7 border-2 border-vertex-red shadow-xl shadow-vertex-red/10 relative flex flex-col justify-between h-full">
+            <div class="absolute -top-3.5 right-6 bg-vertex-red text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow">
+              MAIS PROCURADO
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="bg-vertex-redLight text-vertex-red text-xs font-bold px-3 py-1 rounded-full">Acabamento Premium</span>
+                <i class="fa-solid fa-layer-group text-vertex-red text-xl"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-vertex-charcoal">Plano Drywall & Porcelanato</h2>
+              <p class="text-gray-500 text-sm mt-2">Transformação moderna de salas, quartos, cozinhas e banheiros.</p>
+              
+              <ul class="mt-6 space-y-3 text-sm text-gray-700 border-t border-gray-100 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Rebaixamento em gesso drywall, sancas e cortineiros</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Assentamento de pisos, azulejos e porcelanato</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Infraestrutura para fitas de LED e spots embutidos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Pintura fina de acabamento e limpeza pós-obra</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-100">
+              <button onclick="selectPackageAndGo('Plano Drywall & Porcelanato Premium', 6500)" class="btn-uniform w-full py-3.5 px-4 rounded-xl bg-vertex-red hover:bg-vertex-redDark text-white font-bold text-sm transition shadow-lg shadow-vertex-red/25">
+                <span>Cotar Plano Completo</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Plano 3 -->
+          <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 border border-vertex-border shadow-sm hover:shadow-xl transition flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="bg-gray-100 text-vertex-charcoal text-xs font-bold px-3 py-1 rounded-full">Estrutural</span>
+                <i class="fa-solid fa-trowel-bricks text-vertex-red text-xl"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-vertex-charcoal">Plano Obra & Alvenaria Total</h2>
+              <p class="text-gray-500 text-sm mt-2">Ampliações, construções do zero e reformas estruturais completas.</p>
+              
+              <ul class="mt-6 space-y-3 text-sm text-gray-700 border-t border-gray-100 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Demolição técnica e retirada organizada de entulho</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Construções em alvenaria, reboco e contrapiso</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Encanamento e novas tubulações hidráulicas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-vertex-red mt-1 shrink-0"></i>
+                  <span>Revestimento completo, drywall e pintura final</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-100">
+              <button onclick="selectPackageAndGo('Plano Obra & Alvenaria Total', 15000)" class="btn-uniform w-full py-3.5 px-4 rounded-xl border-2 border-vertex-charcoal text-vertex-charcoal hover:bg-vertex-charcoal hover:text-white font-bold text-sm transition">
+                <span>Cotar Obra Completa</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa de apoio para quem quer orçamento personalizado -->
+        <div class="mt-12 bg-white/95 backdrop-blur-sm border border-vertex-border rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 shadow-sm">
+          <div>
+            <h3 class="font-display font-bold text-lg text-vertex-charcoal">Precisa de algo fora dos planos acima?</h3>
+            <p class="text-sm text-gray-600 mt-1">
+              Envie fotos do local, informe quanto pretende gastar e montamos um orçamento sob medida.
+            </p>
+          </div>
+          <button onclick="navigateTo('orcamento')" class="btn-uniform shrink-0 bg-vertex-red hover:bg-vertex-redDark text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition shadow-sm">
+            <span>Fazer Orçamento Personalizado</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PÁGINA 4: SOLICITAR ORÇAMENTO (TEMA CLARO & PLACEHOLDERS FICTÍCIOS)
+         ====================================================================== -->
+    <section id="page-orcamento" class="page-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <div class="mb-8">
+          <span class="text-vertex-red font-bold text-xs uppercase tracking-widest">Orçamento Inteligente</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-vertex-charcoal mt-1">Solicite o Orçamento da Sua Obra</h1>
+          <p class="text-gray-600 mt-2 text-sm sm:text-base">
+            Preencha os dados abaixo, envie fotos do local e informe quanto você pretende investir. Assim nossa equipe monta a proposta ideal para o seu projeto.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Formulário Principal -->
+          <form id="budget-form" onsubmit="handleBudgetSubmit(event)" class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-vertex-border shadow-sm space-y-6">
+            
+            <!-- Bloco 1: Dados do Cliente -->
+            <div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal flex items-center gap-2 pb-3 border-b border-gray-100">
+                <span class="w-6 h-6 rounded-full bg-vertex-red text-white text-xs flex items-center justify-center shrink-0">1</span>
+                Seus Dados de Contato
+              </h2>
+              <div class="grid sm:grid-cols-2 gap-4 mt-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Nome Completo *</label>
+                  <input type="text" id="orc-nome" required placeholder="Ex: Carlos Eduardo Silva" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red focus:ring-2 focus:ring-vertex-red/20 outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">WhatsApp (com DDD) *</label>
+                  <input type="tel" id="orc-whatsapp" required placeholder="Ex: (21) 99999-9999" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red focus:ring-2 focus:ring-vertex-red/20 outline-none text-sm" />
+                </div>
+              </div>
+              <div class="mt-4">
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Endereço Completo da Obra (Rua, Bairro, Cidade) *</label>
+                <input type="text" id="orc-endereco" required placeholder="Ex: Rua das Acácias, 45 - Alto, Teresópolis - RJ" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red focus:ring-2 focus:ring-vertex-red/20 outline-none text-sm" />
+              </div>
+            </div>
+
+            <!-- Bloco 2: Tipo de Trabalho -->
+            <div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal flex items-center gap-2 pb-3 border-b border-gray-100">
+                <span class="w-6 h-6 rounded-full bg-vertex-red text-white text-xs flex items-center justify-center shrink-0">2</span>
+                Tipo de Serviço ou Plano
+              </h2>
+              <div class="mt-4">
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Qual trabalho você precisa realizar? *</label>
+                <select id="orc-servico" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red focus:ring-2 focus:ring-vertex-red/20 outline-none text-sm bg-white">
+                  <option value="">Selecione o serviço desejado...</option>
+                  <optgroup label="Planos Vertex">
+                    <option value="Plano Renovação Rápida (Pintura & Reparos)">Plano Renovação Rápida (Pintura & Reparos)</option>
+                    <option value="Plano Drywall & Porcelanato Premium">Plano Drywall & Porcelanato Premium</option>
+                    <option value="Plano Obra & Alvenaria Total">Plano Obra & Alvenaria Total</option>
+                  </optgroup>
+                  <optgroup label="Especialidades">
+                    <option value="Tetos e paredes em gesso drywall (sancas, cortineiros)">Tetos e paredes em gesso drywall (rebaixamento, sancas, cortineiros)</option>
+                    <option value="Colocação de pisos, cerâmicas, azulejos e porcelanato">Colocação de pisos, cerâmicas, azulejos e porcelanato</option>
+                    <option value="Pintura e reparos gerais">Pintura e reparos gerais</option>
+                    <option value="Construções em alvenaria e reboco">Construções em alvenaria e reboco</option>
+                    <option value="Encanamento, tubulações e hidráulica">Encanamento, tubulações e hidráulica</option>
+                    <option value="Demolição e retirada de entulho">Demolição e retirada de entulho</option>
+                    <option value="Outro / Reforma Mista">Outro / Reforma Mista</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bloco 3: Quanto o Cliente Pretende Gastar -->
+            <div class="bg-vertex-bg p-5 rounded-2xl border border-vertex-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <label class="text-xs font-bold text-vertex-charcoal uppercase flex items-center gap-1.5">
+                  <i class="fa-solid fa-wallet text-vertex-red"></i>
+                  Quanto você pretende investir neste trabalho? *
+                </label>
+                <span id="orc-valor-display" class="font-display font-extrabold text-xl text-vertex-red">
+                  R$ 3.500
+                </span>
+              </div>
+              <p class="text-xs text-gray-500 mb-4">
+                Essa estimativa nos ajuda a sugerir os melhores materiais e formas de execução dentro do seu planejamento financeiro.
+              </p>
+
+              <input type="range" id="orc-slider" min="500" max="30000" step="250" value="3500" oninput="updateBudgetSlider(this.value)" class="w-full vertex-slider mb-4" />
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="setBudgetPreset(1200)" class="min-h-[40px] inline-flex items-center justify-center text-xs font-semibold py-2 px-2.5 rounded-lg bg-white border border-gray-200 hover:border-vertex-red text-gray-700 transition">
+                  Até R$ 1.500
+                </button>
+                <button type="button" onclick="setBudgetPreset(3500)" class="min-h-[40px] inline-flex items-center justify-center text-xs font-semibold py-2 px-2.5 rounded-lg bg-white border border-gray-200 hover:border-vertex-red text-gray-700 transition">
+                  R$ 1.500 a 5 mil
+                </button>
+                <button type="button" onclick="setBudgetPreset(10000)" class="min-h-[40px] inline-flex items-center justify-center text-xs font-semibold py-2 px-2.5 rounded-lg bg-white border border-gray-200 hover:border-vertex-red text-gray-700 transition">
+                  R$ 5 mil a 15 mil
+                </button>
+                <button type="button" onclick="setBudgetPreset(22000)" class="min-h-[40px] inline-flex items-center justify-center text-xs font-semibold py-2 px-2.5 rounded-lg bg-white border border-gray-200 hover:border-vertex-red text-gray-700 transition">
+                  Acima de 15 mil
+                </button>
+              </div>
+            </div>
+
+            <!-- Bloco 4: Upload de Fotos do Local -->
+            <div>
+              <h2 class="font-display font-bold text-lg text-vertex-charcoal flex items-center gap-2 pb-3 border-b border-gray-100">
+                <span class="w-6 h-6 rounded-full bg-vertex-red text-white text-xs flex items-center justify-center shrink-0">3</span>
+                Fotos do Local & Detalhes
+              </h2>
+
+              <div class="mt-4">
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Fotos do ambiente (opcional, mas agiliza muito)</label>
+                <label for="orc-fotos" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 hover:border-vertex-red rounded-2xl cursor-pointer bg-gray-50 hover:bg-vertex-redLight/30 transition p-4 text-center">
+                  <i class="fa-solid fa-cloud-arrow-up text-2xl text-vertex-red mb-1.5"></i>
+                  <span class="text-sm font-semibold text-gray-700">Toque para selecionar fotos da galeria ou câmera</span>
+                  <span class="text-xs text-gray-400 mt-0.5">JPG, PNG ou WEBP (até 5 fotos)</span>
+                  <input id="orc-fotos" type="file" accept="image/*" multiple onchange="previewBudgetPhotos(event)" class="hidden" />
+                </label>
+
+                <div id="orc-fotos-preview" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mt-3"></div>
+              </div>
+
+              <div class="mt-4">
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Descreva o que deseja fazer (medidas aproximadas, prazo, etc.)</label>
+                <textarea id="orc-mensagem" rows="3" placeholder="Ex: Gostaria de rebaixar o teto da sala (aprox. 20m²) com sanca de LED e pintar as paredes..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red focus:ring-2 focus:ring-vertex-red/20 outline-none text-sm"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-vertex-red/25 transition text-base">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Enviar Pedido de Orçamento</span>
+            </button>
+          </form>
+
+          <!-- Coluna Lateral Informativa -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="bg-white rounded-3xl p-6 border border-vertex-border shadow-sm space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-vertex-redLight text-vertex-red flex items-center justify-center text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-vertex-charcoal">O que acontece após enviar?</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">
+                <strong>Assim que analisarmos o seu pedido, entraremos em contato!</strong> Nossa equipe técnica avalia as fotos enviadas, verifica a viabilidade dentro do investimento informado e retorna pelo WhatsApp com a proposta.
+              </p>
+              <div class="pt-3 border-t border-gray-100 space-y-2 text-xs text-gray-600">
+                <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Dados protegidos e confidenciais</p>
+                <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Opção com ou sem fornecimento de material</p>
+                <p><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Acompanhamento pós-obra garantido</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-vertex-border shadow-sm space-y-3">
+              <span class="text-xs font-bold uppercase text-vertex-red">Prefere enviar vídeo pelo WhatsApp?</span>
+              <h4 class="font-display font-bold text-base text-vertex-charcoal">Mande um vídeo mostrando o espaço</h4>
+              <p class="text-xs text-gray-600 leading-relaxed">
+                Se achar mais fácil gravar um vídeo rápido andando pelo cômodo, clique abaixo e envie direto no nosso WhatsApp.
+              </p>
+              <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!%20Vou%20te%20mandar%20um%20v%C3%ADdeo%20do%20local%20para%20or%C3%A7amento." target="_blank" rel="noopener" class="btn-uniform w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Enviar Vídeo no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PÁGINA 5: VAGAS / TRABALHE CONOSCO (BOTÃO 100% ALINHADO)
+         ====================================================================== -->
+    <section id="page-trabalhe" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="bg-vertex-redLight text-vertex-red font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+            Banco de Talentos Vertex
+          </span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-vertex-charcoal mt-3">
+            Trabalhe Conosco na Vertex Engenharia
+          </h1>
+          <p class="text-gray-600 mt-2.5 text-sm sm:text-base">
+            Buscamos profissionais comprometidos, caprichosos e responsáveis em Teresópolis e região para atuar em nossas obras e reformas.
+          </p>
+        </div>
+
+        <form id="careers-form" onsubmit="handleCareersSubmit(event)" class="bg-white rounded-3xl p-6 sm:p-9 border border-vertex-border shadow-sm space-y-6">
+          
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Nome Completo *</label>
+              <input type="text" id="trab-nome" required placeholder="Seu nome completo" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">WhatsApp para Contato *</label>
+              <input type="tel" id="trab-whatsapp" required placeholder="(21) 99999-9999" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Bairro / Cidade onde mora *</label>
+              <input type="text" id="trab-bairro" required placeholder="Ex: Barra do Imbuí, Teresópolis - RJ" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Tempo de Experiência na Área *</label>
+              <select id="trab-experiencia" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm bg-white">
+                <option value="">Selecione...</option>
+                <option value="Iniciante / Ajudante">Iniciante / Ajudante de Obra</option>
+                <option value="1 a 3 anos">1 a 3 anos de experiência</option>
+                <option value="3 a 5 anos">3 a 5 anos de experiência</option>
+                <option value="Mais de 5 anos (Profissional Sênior)">Mais de 5 anos (Profissional Completo)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Especialidades do Cartão de Visitas -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-2.5">
+              Quais especialidades da Vertex você domina? (Pode marcar mais de uma) *
+            </label>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Colocação de pisos, cerâmicas, azulejos e porcelanato" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Pisos, cerâmicas, azulejos e porcelanato</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Tetos e paredes em gesso drywall (sancas, cortineiros)" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Gesso Drywall, sancas e cortineiros</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Construções em alvenaria e reboco" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Construções em alvenaria e reboco</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Pintura e reparos" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Pintura, massa corrida e reparos</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Encanamento e tubulações" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Encanamento e tubulações (Hidráulica)</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-vertex-red cursor-pointer bg-vertex-bg/50 transition">
+                <input type="checkbox" name="especialidade" value="Demolição e retirada de entulho" class="w-4 h-4 accent-vertex-red shrink-0" />
+                <span class="text-sm font-medium text-gray-800">Demolição e retirada de entulho</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Possui ferramentas próprias?</label>
+              <select id="trab-ferramentas" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm bg-white">
+                <option value="Sim, possuo ferramentas completas">Sim, possuo ferramentas completas</option>
+                <option value="Possuo ferramentas básicas">Possuo ferramentas básicas</option>
+                <option value="Não possuo ferramentas">Não possuo ferramentas no momento</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Disponibilidade</label>
+              <select id="trab-disponibilidade" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm bg-white">
+                <option value="Imediata (Diária ou Empreitada)">Imediata (Diária ou Empreitada)</option>
+                <option value="Apenas por Empreitada">Apenas por Empreitada</option>
+                <option value="Finais de Semana / Extras">Finais de Semana / Serviços Extras</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Fale um pouco sobre sua experiência ou obras que já fez</label>
+            <textarea id="trab-sobre" rows="3" placeholder="Conte onde já trabalhou, se tem MEI, referências ou link do seu Instagram/fotos de serviço..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-vertex-red outline-none text-sm"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-vertex-red/20 transition text-base">
+              <i class="fa-solid fa-helmet-safety"></i>
+              <span>Enviar Cadastro</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PÁGINA 6: VERTEX ACADEMY (PREDOMINANTEMENTE CHUMBO ESCURO #14171D)
+         ====================================================================== -->
+    <section id="page-academy" class="page-section bg-vertex-chumbo text-gray-100 min-h-screen">
+      
+      <!-- Banner da Escola Virtual em Chumbo -->
+      <div class="academy-chumbo-grid py-14 border-b border-vertex-chumboBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl space-y-4">
+              <div class="inline-flex items-center gap-2 bg-vertex-red/20 border border-vertex-red/40 text-vertex-redBright px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Escola Virtual Vertex Academy</span>
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight text-white">
+                Aprenda a fazer reformas e reparos <span class="text-vertex-redBright">por conta própria</span>.
+              </h1>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Não quer gastar caro com mão de obra em pequenos serviços? Na <strong class="text-white">Vertex Academy</strong> você aprende passo a passo em vídeo aulas diretas ao ponto com técnicas trazidas da Europa, recebe a lista exata de materiais e economiza centenas de reais.
+              </p>
+            </div>
+
+            <!-- Card de Prévia da Sala Virtual em Chumbo Elevado -->
+            <div class="bg-vertex-chumboCard border border-vertex-chumboBorder rounded-3xl p-6 max-w-md w-full space-y-4 shadow-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-vertex-red flex items-center justify-center text-xl text-white shrink-0">
+                  <i class="fa-solid fa-play"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-white">Portal do Aluno Integrado</h3>
+                  <p class="text-xs text-gray-400">Plataforma estilo streaming para suas aulas</p>
+                </div>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Assista às aulas práticas em vídeo de onde estiver, baixe a lista de materiais exata para comprar na loja e tire dúvidas diretamente com nossa equipe.
+              </p>
+              <button onclick="openClassroomModal(0)" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-lg shadow-vertex-red/20">
+                <i class="fa-solid fa-tv"></i>
+                <span>Conhecer Sala de Aula Virtual</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogo de Cursos Práticos em Cards Chumbo -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="mb-10">
+          <span class="text-vertex-redBright font-bold text-xs uppercase tracking-widest">Cursos Práticos Faça Você Mesmo</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Escolha seu Treinamento</h2>
+        </div>
+
+        <div id="courses-grid" class="grid md:grid-cols-2 gap-8 items-stretch">
+          <!-- Cards de cursos em tom chumbo renderizados via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ OFICIAL (COM ENDEREÇO REAL E MOSTRADOR GOOGLE MAPS)
+       ======================================================================== -->
+  <footer id="main-footer" class="bg-white text-gray-600 border-t border-vertex-border mt-auto transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Marca -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-vertex-red flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 100 100" class="w-6 h-6" fill="none">
+                <path d="M50 14C42.8 14 37 19.6 37 26.5C37 35.4 50 48 50 48C50 48 63 35.4 63 26.5C63 19.6 57.2 14 50 14ZM50 31C47.2 31 45 28.8 45 26C45 23.2 47.2 21 50 21C52.8 21 55 23.2 55 26C55 28.8 52.8 31 50 31Z" fill="white"/>
+                <line x1="22" y1="53" x2="62" y2="83" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <line x1="33" y1="46" x2="73" y2="76" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <line x1="78" y1="53" x2="38" y2="83" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                <line x1="67" y1="46" x2="27" y2="76" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span id="footer-brand-title" class="font-display font-bold text-lg text-vertex-charcoal block leading-none">Vertex Engenharia</span>
+              <span class="text-xs text-vertex-red font-semibold">Construções e reformas</span>
+            </div>
+          </div>
+          <p id="footer-desc" class="text-sm text-gray-500 leading-relaxed">
+            Experiência internacional em Portugal (Mercedes-Benz, Casais e Teaga) aplicada com excelência em Teresópolis - RJ.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://www.instagram.com/vertexarquiteturaengenharia" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-vertex-red text-vertex-charcoal hover:text-white flex items-center justify-center transition" aria-label="Instagram">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-emerald-600 text-vertex-charcoal hover:text-white flex items-center justify-center transition" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navegação -->
+        <div class="md:col-span-3">
+          <h4 id="footer-nav-title" class="font-display font-bold text-vertex-charcoal text-sm uppercase tracking-wider mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('inicio')" class="hover:text-vertex-red transition">Início</button></li>
+            <li><button onclick="navigateTo('especialidades')" class="hover:text-vertex-red transition">Especialidades</button></li>
+            <li><button onclick="navigateTo('planos')" class="hover:text-vertex-red transition">Planos</button></li>
+            <li><button onclick="navigateTo('orcamento')" class="hover:text-vertex-red transition">Orçamento</button></li>
+            <li><button onclick="navigateTo('trabalhe')" class="hover:text-vertex-red transition">Vagas</button></li>
+            <li><button onclick="navigateTo('academy')" class="hover:text-vertex-red transition">Vertex Academy</button></li>
+          </ul>
+        </div>
+
+        <!-- Endereço Oficial da Empresa + Mostrador do Google Maps -->
+        <div class="md:col-span-5 space-y-3">
+          <h4 id="footer-map-title" class="font-display font-bold text-vertex-charcoal text-sm uppercase tracking-wider">Nossa Localização</h4>
+          <p id="footer-address-text" class="text-xs text-gray-600 flex items-start gap-2">
+            <i class="fa-solid fa-location-dot text-vertex-red mt-0.5"></i>
+            <span>Rua Caetés 197 - Meudon, Teresópolis - RJ, CEP 25954-170</span>
+          </p>
+          <div class="w-full h-40 rounded-2xl overflow-hidden border border-vertex-border shadow-sm bg-gray-100">
+            <iframe
+              title="Localização Vertex Engenharia - Rua Caetés 197, Meudon, Teresópolis RJ"
+              src="https://www.google.com/maps?q=Rua+Caet%C3%A9s+197,+Meudon,+Teres%C3%B3polis+-+RJ,+25954-170&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-bottom-bar" class="border-t border-vertex-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 Vertex Engenharia — Todos os direitos reservados.</p>
+        <button onclick="openAdminGate()" class="text-gray-400 hover:text-vertex-red transition inline-flex items-center gap-1.5 font-normal">
+          <i class="fa-solid fa-shield-halved text-[11px]"></i>
+          <span>Acesso Administrativo</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BOTÃO FLUTUANTE WHATSAPP (CANTO INFERIOR DIREITO)
+       ======================================================================== -->
+  <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110 whatsapp-pulse" aria-label="Falar no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ========================================================================
+       MODAL 1: CHECKOUT INFINITEPAY (ESTILO CHUMBO ESCURO HARMONIZADO)
+       ======================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-vertex-chumboCard text-gray-100 border border-vertex-chumboBorder rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-[fadeSlideUp_0.25s_ease]">
+      <div class="bg-vertex-chumbo px-6 py-5 border-b border-vertex-chumboBorder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-credit-card"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Checkout Seguro • InfinitePay</h3>
+            <p class="text-[11px] text-gray-400">Vertex Academy • Escola Virtual</p>
+          </div>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="bg-vertex-chumbo p-4 rounded-2xl border border-vertex-chumboBorder">
+          <span class="text-[11px] font-bold uppercase text-vertex-redBright">Curso Selecionado</span>
+          <h4 id="checkout-course-title" class="font-display font-bold text-lg text-white mt-0.5">Nome do Curso</h4>
+          <div class="flex items-baseline justify-between mt-3 pt-3 border-t border-vertex-chumboBorder">
+            <span class="text-xs text-gray-400">Valor total (ou até 12x no cartão):</span>
+            <span id="checkout-course-price" class="font-display font-extrabold text-2xl text-white">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Seu Nome Completo (para liberar acesso)</label>
+            <input type="text" id="checkout-student-name" placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-vertex-chumbo border border-vertex-chumboBorder text-white text-sm outline-none focus:border-vertex-redBright" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Seu WhatsApp (enviamos o acesso por aqui)</label>
+            <input type="tel" id="checkout-student-whatsapp" placeholder="(21) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-vertex-chumbo border border-vertex-chumboBorder text-white text-sm outline-none focus:border-vertex-redBright" />
+          </div>
+        </div>
+
+        <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-200 flex items-start gap-2.5">
+          <i class="fa-solid fa-shield-halved text-emerald-400 text-base mt-0.5"></i>
+          <div>
+            <strong class="text-white">Pagamento 100% Protegido pela InfinitePay:</strong>
+            Nenhum dado do seu cartão fica salvo neste site. Ao clicar abaixo, você será direcionado ao link oficial de pagamento da Vertex Engenharia.
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button onclick="proceedToInfinitePay()" class="btn-uniform w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition">
+            <i class="fa-solid fa-lock"></i>
+            <span>Pagar no Cartão via InfinitePay</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: SALA DE AULA VIRTUAL (VERTEX ACADEMY PLAYER - ALINHADO)
+       ======================================================================== -->
+  <div id="classroom-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-vertex-chumboCard text-white rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl border border-vertex-chumboBorder my-auto">
+      <div class="px-6 py-4 bg-vertex-chumbo border-b border-vertex-chumboBorder flex items-center justify-between">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="bg-vertex-red text-white text-xs font-extrabold px-2.5 py-1 rounded-md shrink-0">SALA VIRTUAL</span>
+          <h3 id="classroom-title" class="font-display font-bold text-base sm:text-lg truncate">Vertex Academy</h3>
+        </div>
+        <button onclick="closeClassroomModal()" class="text-gray-400 hover:text-white p-1.5 shrink-0">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12">
+        <!-- Player de Vídeo + Lista de Materiais -->
+        <div class="lg:col-span-8 p-5 sm:p-6 space-y-5">
+          <div class="aspect-video bg-vertex-chumbo rounded-2xl border border-vertex-chumboBorder relative overflow-hidden flex flex-col items-center justify-center text-center p-6">
+            <button type="button" onclick="showToast('Reproduzindo aula demonstrativa...')" class="w-16 h-16 rounded-full bg-vertex-red text-white flex items-center justify-center text-2xl shadow-lg mb-3 cursor-pointer hover:scale-110 transition shrink-0" aria-label="Reproduzir Aula">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+            <p id="classroom-lesson-name" class="font-display font-bold text-base sm:text-lg text-white max-w-lg">Aula 01: Preparação e Segurança</p>
+            <p class="text-xs text-gray-400 max-w-md mt-1.5">
+              Aula prática passo a passo com técnicas profissionais de execução e acabamento.
+            </p>
+          </div>
+
+          <!-- Lista de Materiais da Aula (Alinhamento Corrigido) -->
+          <div class="bg-vertex-chumbo border border-vertex-chumboBorder rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-3 mb-3.5">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-toolbox text-sm"></i>
+              </div>
+              <h4 class="font-display font-bold text-sm sm:text-base text-amber-400 leading-snug">
+                Lista de Materiais para Comprar na Loja
+              </h4>
+            </div>
+            <ul id="classroom-materials" class="grid sm:grid-cols-2 gap-2.5 text-xs text-gray-300">
+              <!-- Materiais injetados via JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Playlist de Módulos (Alinhamento Corrigido) -->
+        <div class="lg:col-span-4 bg-vertex-chumbo p-5 border-t lg:border-t-0 lg:border-l border-vertex-chumboBorder flex flex-col justify-between">
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-gray-400 mb-3">Módulos do Curso</h4>
+            <div id="classroom-lessons-list" class="space-y-2.5">
+              <!-- Aulas injetadas via JS -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-vertex-chumboBorder">
+            <p class="text-[11px] text-gray-400 mb-2">Ficou com dúvida na execução?</p>
+            <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Professor%20Mateus!%20Sou%20aluno%20da%20Vertex%20Academy%20e%20tenho%20uma%20d%C3%BAvida%20na%20aula." target="_blank" rel="noopener" class="btn-uniform w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Tirar Dúvida com o Professor</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SISTEMA ADMINISTRATIVO SEPARADO COM LOGIN POR SENHA
+       ======================================================================== -->
+  <div id="admin-system-overlay" class="fixed inset-0 z-50 hidden bg-[#0D1015]/95 backdrop-blur-md overflow-y-auto">
+    
+    <!-- TELA DE LOGIN ADMINISTRATIVO (BLOQUEADA POR SENHA) -->
+    <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-[#181C24] text-gray-100 border border-[#2A313F] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-vertex-red/20 border border-vertex-red/40 text-vertex-redBright flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-vertex-redBright block">Área Restrita</span>
+              <h2 class="font-display font-bold text-lg text-white">Vertex Admin</h2>
+            </div>
+          </div>
+          <button onclick="closeAdminSystem()" class="text-gray-400 hover:text-white p-2 rounded-xl hover:bg-white/5" aria-label="Fechar">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Acesso exclusivo para gerenciamento de orçamentos pós-obra, publicações da vitrine e links de pagamento da Vertex Academy.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Senha do Administrador *</label>
+            <input type="password" id="admin-password-input" required placeholder="Digite a senha de acesso" class="w-full px-4 py-3 rounded-xl bg-[#101319] border border-[#2A313F] text-white text-sm outline-none focus:border-vertex-redBright" />
+          </div>
+
+          <button type="submit" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3.5 px-4 rounded-xl text-sm transition shadow-lg shadow-vertex-red/25">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>Entrar no Painel</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO DESBLOQUEADO (SOMENTE APÓS SENHA) -->
+    <div id="admin-dashboard-screen" class="hidden min-h-screen bg-[#101319] text-gray-100">
+      <div class="bg-[#181C24] border-b border-[#2A313F] sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-vertex-red text-white flex items-center justify-center">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base sm:text-lg text-white leading-none">Painel Administrativo Vertex</h2>
+              <span class="text-[11px] text-emerald-400">Sessão autenticada • Dados protegidos</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button onclick="lockAdminSession()" class="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-semibold border border-[#2A313F] transition">
+              <i class="fa-solid fa-lock"></i>
+              <span>Bloquear</span>
+            </button>
+            <button onclick="closeAdminSystem()" class="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-vertex-red hover:bg-vertex-redDark text-white text-xs font-bold transition">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Voltar ao Site</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Bloco 1: CRM Pós-Obra -->
+        <div class="bg-[#181C24] border border-[#2A313F] rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-users text-vertex-redBright"></i>
+                <span>Banco de Dados de Clientes (CRM Pós-Obra)</span>
+              </h3>
+              <p class="text-xs text-gray-400 mt-1">
+                Acompanhe os pedidos recebidos e envie mensagens automáticas de pós-obra no WhatsApp com 1 clique.
+              </p>
+            </div>
+            <span class="text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold px-3 py-1 rounded-full">
+              Pronto para Supabase / Firebase
+            </span>
+          </div>
+
+          <div id="crm-clients-list" class="grid md:grid-cols-2 gap-4 pt-2">
+            <!-- Lista de clientes renderizada via JS -->
+          </div>
+        </div>
+
+        <!-- Bloco 2: Sincronização & Publicação do Instagram (Movido para cá, fora da visão pública) -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-[#181C24] border border-[#2A313F] rounded-3xl p-6 space-y-4">
+            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <i class="fa-brands fa-instagram text-pink-400"></i>
+              <span>Publicar / Sincronizar Obra do Instagram</span>
+            </h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Adicione novos trabalhos publicados em <strong class="text-gray-200">@vertexarquiteturaengenharia</strong> diretamente na vitrine da página inicial (já com o botão verde de WhatsApp) ou conecte um feed automático via <strong>Beholder / Elfsight</strong>.
+            </p>
+
+            <form onsubmit="handleAddPost(event)" class="space-y-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-300 uppercase mb-1">Título da Obra / Serviço *</label>
+                <input type="text" id="post-title" required placeholder="Ex: Sanca de Gesso com LED - Alto" class="w-full px-3.5 py-2.5 rounded-xl bg-[#101319] border border-[#2A313F] text-white text-sm outline-none focus:border-vertex-redBright" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-300 uppercase mb-1">Categoria *</label>
+                <select id="post-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#101319] border border-[#2A313F] text-white text-sm outline-none focus:border-vertex-redBright">
+                  <option value="Drywall & Gesso">Drywall & Gesso</option>
+                  <option value="Pisos & Porcelanato">Pisos & Porcelanato</option>
+                  <option value="Alvenaria & Obra">Alvenaria & Obra</option>
+                  <option value="Elétrica & Reparos">Elétrica & Reparos</option>
+                  <option value="Pintura & Acabamento">Pintura & Acabamento</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-300 uppercase mb-1">Descrição Curta *</label>
+                <textarea id="post-desc" rows="2" required placeholder="Descreva o resultado da obra..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#101319] border border-[#2A313F] text-white text-sm outline-none focus:border-vertex-redBright"></textarea>
+              </div>
+              <button type="submit" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3 px-4 rounded-xl text-sm transition">
+                <i class="fa-solid fa-plus"></i>
+                <span>Publicar na Vitrine do Site</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Bloco 3: Links InfinitePay & Alteração de Senha -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-[#181C24] border border-[#2A313F] rounded-3xl p-6 space-y-4">
+              <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-credit-card text-emerald-400"></i>
+                <span>Links de Pagamento InfinitePay</span>
+              </h3>
+              <p class="text-xs text-gray-400">
+                Configure os links de cobrança da sua conta InfinitePay para cada curso da Vertex Academy.
+              </p>
+              <div id="infinitepay-links-config" class="space-y-3">
+                <!-- Inputs gerados via JS -->
+              </div>
+            </div>
+
+            <div class="bg-[#181C24] border border-[#2A313F] rounded-3xl p-6 space-y-3">
+              <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-400"></i>
+                <span>Segurança • Alterar Senha do Admin</span>
+              </h3>
+              <form onsubmit="handleChangeAdminPassword(event)" class="flex flex-col sm:flex-row gap-2.5">
+                <input type="password" id="new-admin-password" required minlength="4" placeholder="Nova senha (mín. 4 caracteres)" class="flex-grow px-3.5 py-2.5 rounded-xl bg-[#101319] border border-[#2A313F] text-white text-sm outline-none focus:border-vertex-redBright" />
+                <button type="submit" class="min-h-[44px] inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shrink-0">
+                  Atualizar Senha
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CAIXA DE NOTIFICAÇÃO (TOAST - SUBSTITUI ALERT())
+       ======================================================================== -->
+  <div id="toast-box" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-vertex-charcoal text-white px-5 py-4 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3">
+    <div id="toast-icon" class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <div class="text-xs sm:text-sm font-medium" id="toast-message">Mensagem</div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPT.JS (LÓGICA DE NAVEGAÇÃO, TEMA CHUMBO ACADEMY, FORMULÁRIOS E ADMIN)
+       ======================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = "5521968313883";
+
+    // Posts do Instagram @vertexarquiteturaengenharia
+    let instagramPosts = [
+      {
+        id: 1,
+        title: "Obra Jacarandá — Estrutura & Preparação",
+        category: "Alvenaria & Obra",
+        desc: "Execução completa de base, regularização de piso e estruturação para reforma residencial.",
+        likes: 151,
+        badge: "Obra Real",
+        accent: "from-stone-600 to-stone-800",
+        icon: "fa-trowel-bricks"
+      },
+      {
+        id: 2,
+        title: "Sanca de Gesso Drywall com Iluminação LED",
+        category: "Drywall & Gesso",
+        desc: "Rebaixamento de teto com acabamento fino e fita de LED embutida para valorizar o ambiente.",
+        likes: 89,
+        badge: "Drywall & LED",
+        accent: "from-indigo-600 to-slate-800",
+        icon: "fa-layer-group"
+      },
+      {
+        id: 3,
+        title: "Colocação de Placas & Estrutura Metálica",
+        category: "Drywall & Gesso",
+        desc: "Experiência internacional em Portugal (Mercedes-Benz, Casais e Teaga) aplicada na montagem de drywall.",
+        likes: 130,
+        badge: "Padrão Europeu",
+        accent: "from-vertex-red to-red-800",
+        icon: "fa-ruler-combined"
+      },
+      {
+        id: 4,
+        title: "Modernização de Tomadas e Padrão Elétrico",
+        category: "Elétrica & Reparos",
+        desc: "Substituição de tomadas antigas pelo padrão novo com segurança e acabamento alinhado na parede.",
+        likes: 114,
+        badge: "Antes x Depois",
+        accent: "from-amber-600 to-stone-800",
+        icon: "fa-plug-circle-bolt"
+      },
+      {
+        id: 5,
+        title: "Acabamento Liso e Preparação para Pintura",
+        category: "Pintura & Acabamento",
+        desc: "Nivelamento completo de paredes e tetos em apartamento amplo antes da demão final.",
+        likes: 74,
+        badge: "Acabamento Fino",
+        accent: "from-slate-600 to-slate-800",
+        icon: "fa-paint-roller"
+      },
+      {
+        id: 6,
+        title: "Guia Técnico de Ferramentas Profissionais",
+        category: "Vertex Academy",
+        desc: "Conheça as ferramentas certas para cada etapa da obra e evite desperdício de material.",
+        likes: 62,
+        badge: "Dica Vertex",
+        accent: "from-zinc-600 to-zinc-800",
+        icon: "fa-screwdriver-wrench"
+      }
+    ];
+
+    // Catálogo de Cursos da Vertex Academy
+    let academyCourses = [
+      {
+        id: 0,
+        title: "Elétrica Residencial na Prática: Tomadas, Interruptores e Chuveiros",
+        tag: "Mais Vendido • Iniciante",
+        price: 49.90,
+        savings: "Economize R$ 150 a R$ 300 por serviço",
+        duration: "6 Aulas Práticas (1h 20min)",
+        desc: "Aprenda a trocar tomadas antigas pelo padrão novo, instalar interruptores paralelos e trocar resistência/chuveiro com total segurança.",
+        infinitePayUrl: "https://pay.infinitepay.io/vertex-engenharia/eletrica-basica",
+        materials: [
+          "Chave de fenda e Phillips isoladas",
+          "Alicate universal e desencapador",
+          "Fita isolante de alta fusão",
+          "Chave teste de tensão",
+          "Conjunto tomada/interruptor 10A ou 20A"
+        ],
+        lessons: [
+          "Aula 01: Segurança e como desligar o disjuntor certo",
+          "Aula 02: Entendendo Fase, Neutro e Terra na prática",
+          "Aula 03: Troca de tomada antiga para padrão novo (igual do nosso Insta!)",
+          "Aula 04: Instalação de interruptor simples e paralelo",
+          "Aula 05: Troca segura de chuveiro elétrico sem derreter fios"
+        ]
+      },
+      {
+        id: 1,
+        title: "Pintura & Massa Corrida Profissional: Paredes Lisas sem Defeitos",
+        tag: "Faça Você Mesmo",
+        price: 79.90,
+        savings: "Economize até R$ 1.200 em um cômodo",
+        duration: "8 Aulas Práticas (2h 10min)",
+        desc: "Domine a preparação da parede, correção de trincas e umidade, aplicação de massa corrida, lixamento sem poeira excessiva e pintura sem manchas.",
+        infinitePayUrl: "https://pay.infinitepay.io/vertex-engenharia/pintura-profissional",
+        materials: [
+          "Desempenadeira de aço e espátula",
+          "Rolo de lã anti-gota 23cm + extensor",
+          "Lixas grão 150 e 220 + suporte",
+          "Massa corrida PVA ou Acrílica",
+          "Fita crepe automotiva e lona plástica"
+        ],
+        lessons: [
+          "Aula 01: Calculando a quantidade exata de tinta e massa",
+          "Aula 02: Tratando trincas, descascados e umidade",
+          "Aula 03: Como passar massa corrida rápido e liso",
+          "Aula 04: Lixamento técnico e iluminação de conferência",
+          "Aula 05: Recorte perfeito no teto e demãos finais"
+        ]
+      },
+      {
+        id: 2,
+        title: "Drywall & Sanca com LED: Do Zero ao Acabamento Europeu",
+        tag: "Profissionalizante",
+        price: 129.90,
+        savings: "Economize mais de R$ 2.500 na sala",
+        duration: "10 Aulas Completas (3h 30min)",
+        desc: "Aprenda a montar paredes divisórias, rebaixamento de teto e sanca aberta com fita de LED usando as técnicas de precisão trazidas de Portugal.",
+        infinitePayUrl: "https://pay.infinitepay.io/vertex-engenharia/drywall-sanca",
+        materials: [
+          "Guias e Montantes de aço galvanizado",
+          "Chapas de Drywall ST (Standard) ou RU",
+          "Parafusos ponta agulha + Parafusadeira",
+          "Fita telada e massa para drywall",
+          "Perfil de LED e fonte 12V"
+        ],
+        lessons: [
+          "Aula 01: Ferramentas essenciais e marcação com nível",
+          "Aula 02: Fixação de guias, montantes e tirantes",
+          "Aula 03: Corte e parafusamento correto das placas",
+          "Aula 04: Tratamento de juntas com fita e massa",
+          "Aula 05: Montagem da sanca iluminada com LED"
+        ]
+      },
+      {
+        id: 3,
+        title: "Hidráulica Residencial: Fim dos Vazamentos e Reparos Rápidos",
+        tag: "Essencial em Casa",
+        price: 59.90,
+        savings: "Economize R$ 180 por chamado",
+        duration: "5 Aulas Diretas (1h 05min)",
+        desc: "Resolva torneiras pingando, troque reparos de registro, instale sifões, válvulas de descarga e faça colagem correta de tubos PVC.",
+        infinitePayUrl: "https://pay.infinitepay.io/vertex-engenharia/hidraulica-pratica",
+        materials: [
+          "Chave grifo e alicate bomba d'água",
+          "Fita veda-rosca profissional",
+          "Lixa d'água 100 e adesivo plástico PVC",
+          "Reparos de registro (MVS) e vedantes"
+        ],
+        lessons: [
+          "Aula 01: Identificando o tipo de registro e reparo",
+          "Aula 02: Troca de torneiras e sifão de pia sem vazamento",
+          "Aula 03: Manutenção em caixa acoplada de vaso sanitário",
+          "Aula 04: Como soldar canos PVC com perfeição"
+        ]
+      }
+    ];
+
+    // Banco de Dados CRM Pós-Obra (Protegido por senha no Painel Admin)
+    let crmClients = [
+      {
+        id: 101,
+        name: "Mariana Albuquerque",
+        whatsapp: "5521998123456",
+        service: "Plano Drywall & Porcelanato Premium",
+        budget: "R$ 8.500",
+        address: "Várzea, Teresópolis - RJ",
+        date: "18/11/2026",
+        status: "Obra Concluída"
+      },
+      {
+        id: 102,
+        name: "Roberto Vasconcelos",
+        whatsapp: "5521987654321",
+        service: "Pintura e reparos gerais",
+        budget: "R$ 2.800",
+        address: "Alto, Teresópolis - RJ",
+        date: "22/11/2026",
+        status: "Orçamento Enviado"
+      }
+    ];
+
+    let selectedCourseForCheckout = null;
+    let currentPage = 'inicio';
+    let adminPassword = localStorage.getItem('vertex_admin_pwd') || 'vertex2026';
+    let isAdminAuthenticated = false;
+
+    /* ========================================================================
+       2. NAVEGAÇÃO & ALTERNÂNCIA DE TEMA (CLARO PARA ENGENHARIA / CHUMBO PARA ACADEMY)
+       ======================================================================== */
+    function applyThemeForPage(pageId) {
+      const isAcademy = pageId === 'academy';
+      const body = document.getElementById('app-body');
+      const footer = document.getElementById('main-footer');
+      const footerBrand = document.getElementById('footer-brand-title');
+      const footerNav = document.getElementById('footer-nav-title');
+      const footerMap = document.getElementById('footer-map-title');
+      const footerAddr = document.getElementById('footer-address-text');
+      const footerBottom = document.getElementById('footer-bottom-bar');
+
+      if (isAcademy) {
+        body.classList.add('academy-theme');
+        footer.className = 'bg-[#101318] text-gray-400 border-t border-[#2D3442] mt-auto transition-colors duration-300';
+        footerBrand.className = 'font-display font-bold text-lg text-white block leading-none';
+        footerNav.className = 'font-display font-bold text-white text-sm uppercase tracking-wider mb-4';
+        footerMap.className = 'font-display font-bold text-white text-sm uppercase tracking-wider';
+        footerAddr.className = 'text-xs text-gray-300 flex items-start gap-2';
+        footerBottom.className = 'border-t border-[#2D3442] mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500';
+      } else {
+        body.classList.remove('academy-theme');
+        footer.className = 'bg-white text-gray-600 border-t border-vertex-border mt-auto transition-colors duration-300';
+        footerBrand.className = 'font-display font-bold text-lg text-vertex-charcoal block leading-none';
+        footerNav.className = 'font-display font-bold text-vertex-charcoal text-sm uppercase tracking-wider mb-4';
+        footerMap.className = 'font-display font-bold text-vertex-charcoal text-sm uppercase tracking-wider';
+        footerAddr.className = 'text-xs text-gray-600 flex items-start gap-2';
+        footerBottom.className = 'border-t border-vertex-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500';
+      }
+    }
+
+    function navigateTo(pageId) {
+      currentPage = pageId;
+      applyThemeForPage(pageId);
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMobile = btn.classList.contains('w-full');
+        const baseLayout = isMobile
+          ? 'nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition'
+          : 'nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5';
+
+        if (btn.dataset.nav === pageId) {
+          btn.className = `${baseLayout} bg-white text-vertex-red shadow-sm`;
+        } else {
+          btn.className = `${baseLayout} text-white/90 hover:text-white hover:bg-white/15`;
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    /* ========================================================================
+       3. FEED DO INSTAGRAM COM BOTÃO WHATSAPP DIRETO E ALINHADO
+       ======================================================================== */
+    function renderInstagramFeed() {
+      const grid = document.getElementById('instagram-feed-grid');
+      if (!grid) return;
+
+      grid.innerHTML = instagramPosts.map(post => {
+        const waText = encodeURIComponent(`Olá Vertex Engenharia! Vi o trabalho "${post.title}" no site/Instagram de vocês e gostaria de um orçamento parecido.`);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden border border-vertex-border shadow-sm hover:shadow-xl transition flex flex-col justify-between h-full group">
+            <div>
+              <div class="h-48 bg-gradient-to-br ${post.accent} p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between relative z-10">
+                  <span class="bg-black/35 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/15">
+                    ${post.badge}
+                  </span>
+                  <span class="text-white/85 text-xs flex items-center gap-1">
+                    <i class="fa-brands fa-instagram"></i>
+                  </span>
+                </div>
+
+                <div class="relative z-10 flex items-end justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-wider text-white/80 font-semibold">${post.category}</span>
+                    <h3 class="font-display font-bold text-white text-lg leading-snug mt-0.5">${post.title}</h3>
+                  </div>
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm text-white flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid ${post.icon}"></i>
+                  </div>
+                </div>
+
+                <i class="fa-solid ${post.icon} text-white/10 text-8xl absolute -right-4 -bottom-4 pointer-events-none"></i>
+              </div>
+
+              <div class="p-5">
+                <p class="text-gray-600 text-sm leading-relaxed">${post.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 mt-auto space-y-2.5">
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn-uniform w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Quero um orçamento parecido</span>
+              </a>
+              <div class="flex items-center justify-between text-xs text-gray-400 pt-1">
+                <span><i class="fa-solid fa-heart text-vertex-red mr-1"></i> ${post.likes} curtidas no Insta</span>
+                <a href="https://www.instagram.com/vertexarquiteturaengenharia" target="_blank" rel="noopener" class="hover:text-vertex-red font-semibold inline-flex items-center gap-1">
+                  <span>Ver no @vertex...</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleAddPost(e) {
+      e.preventDefault();
+      const title = document.getElementById('post-title').value;
+      const category = document.getElementById('post-category').value;
+      const desc = document.getElementById('post-desc').value;
+
+      instagramPosts.unshift({
+        id: Date.now(),
+        title,
+        category,
+        desc,
+        likes: 1,
+        badge: "Novo no Insta",
+        accent: "from-vertex-red to-red-800",
+        icon: "fa-helmet-safety"
+      });
+
+      renderInstagramFeed();
+      e.target.reset();
+      showToast("Nova obra publicada na vitrine da página inicial!");
+    }
+
+    /* ========================================================================
+       4. ORÇAMENTO INTELIGENTE
+       ======================================================================== */
+    function formatBRL(value) {
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function updateBudgetSlider(val) {
+      const display = document.getElementById('orc-valor-display');
+      const num = Number(val);
+      display.textContent = num >= 30000 ? "Acima de R$ 30.000" : formatBRL(num);
+    }
+
+    function setBudgetPreset(val) {
+      const slider = document.getElementById('orc-slider');
+      slider.value = val;
+      updateBudgetSlider(val);
+    }
+
+    function selectPackageAndGo(packageName, estimatedBudget) {
+      navigateTo('orcamento');
+      setTimeout(() => {
+        const select = document.getElementById('orc-servico');
+        select.value = packageName;
+        setBudgetPreset(estimatedBudget);
+        showToast(`"${packageName}" selecionado! Complete seus dados.`);
+      }, 150);
+    }
+
+    function selectSpecialtyAndGo(specialtyName) {
+      navigateTo('orcamento');
+      setTimeout(() => {
+        const select = document.getElementById('orc-servico');
+        select.value = specialtyName;
+        showToast(`Especialidade selecionada! Preencha os detalhes do local.`);
+      }, 150);
+    }
+
+    function previewBudgetPhotos(event) {
+      const container = document.getElementById('orc-fotos-preview');
+      container.innerHTML = '';
+      const files = Array.from(event.target.files).slice(0, 5);
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const div = document.createElement('div');
+          div.className = 'relative aspect-square rounded-xl overflow-hidden border border-gray-200 shadow-sm';
+          div.innerHTML = `<img src="${e.target.result}" alt="Prévia do local" class="w-full h-full object-cover" />`;
+          container.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function handleBudgetSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('orc-nome').value;
+      const whatsapp = document.getElementById('orc-whatsapp').value;
+      const address = document.getElementById('orc-endereco').value;
+      const service = document.getElementById('orc-servico').value;
+      const budget = document.getElementById('orc-valor-display').textContent;
+
+      crmClients.unshift({
+        id: Date.now(),
+        name,
+        whatsapp: whatsapp.replace(/\D/g, ''),
+        service,
+        budget,
+        address,
+        date: new Date().toLocaleDateString('pt-BR'),
+        status: "Novo Pedido (Aguardando Análise)"
+      });
+
+      if (isAdminAuthenticated) renderCRM();
+      e.target.reset();
+      document.getElementById('orc-fotos-preview').innerHTML = '';
+      setBudgetPreset(3500);
+
+      showToast("Pedido enviado com sucesso! Nossa equipe analisará e entrará em contato.");
+    }
+
+    /* ========================================================================
+       5. VAGAS / TRABALHE CONOSCO
+       ======================================================================== */
+    function handleCareersSubmit(e) {
+      e.preventDefault();
+      const nome = document.getElementById('trab-nome').value;
+      const checked = Array.from(document.querySelectorAll('input[name="especialidade"]:checked')).map(cb => cb.value);
+
+      if (checked.length === 0) {
+        showToast("Por favor, marque pelo menos uma especialidade do cartão.", true);
+        return;
+      }
+
+      e.target.reset();
+      showToast(`Cadastro de ${nome} recebido! Entraremos em contato pelo WhatsApp quando surgir obra na sua área.`);
+    }
+
+    /* ========================================================================
+       6. VERTEX ACADEMY (CARDS CHUMBO ESCURO COM BOTÕES 100% ALINHADOS)
+       ======================================================================== */
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      if (!grid) return;
+
+      grid.innerHTML = academyCourses.map(course => `
+        <div class="bg-vertex-chumboCard rounded-3xl p-6 sm:p-8 border border-vertex-chumboBorder shadow-xl hover:border-vertex-red/50 transition flex flex-col justify-between h-full">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-vertex-red/20 text-vertex-redBright border border-vertex-red/30 text-xs font-extrabold px-3 py-1 rounded-full">
+                ${course.tag}
+              </span>
+              <span class="text-xs font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-piggy-bank mr-1"></i> ${course.savings}
+              </span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl text-white leading-snug">
+              ${course.title}
+            </h3>
+
+            <p class="text-gray-300 text-sm mt-2.5 leading-relaxed">
+              ${course.desc}
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-gray-400 font-medium">
+              <span><i class="fa-solid fa-video text-vertex-redBright mr-1"></i> ${course.duration}</span>
+              <span><i class="fa-solid fa-list-check text-vertex-redBright mr-1"></i> Lista de materiais inclusa</span>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-vertex-chumboBorder">
+              <p class="text-xs font-bold uppercase text-gray-400 mb-2">Conteúdo das Aulas:</p>
+              <ul class="space-y-1.5 text-xs text-gray-300">
+                ${course.lessons.slice(0, 3).map(lesson => `
+                  <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-play text-vertex-redBright shrink-0"></i>
+                    <span>${lesson}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-vertex-chumboBorder">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <span class="text-xs text-gray-400 block">Acesso vitalício por apenas</span>
+                <span class="font-display font-extrabold text-3xl text-white">
+                  ${course.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                </span>
+              </div>
+              <span class="text-xs text-gray-400 font-medium">ou em até 12x no cartão</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <button onclick="openCheckoutModal(${course.id})" class="btn-uniform w-full bg-vertex-red hover:bg-vertex-redDark text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-vertex-red/25">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Comprar (InfinitePay)</span>
+              </button>
+              <button onclick="openClassroomModal(${course.id})" class="btn-uniform w-full bg-vertex-chumbo hover:bg-white/10 text-gray-200 border border-vertex-chumboBorder font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition">
+                <i class="fa-solid fa-tv text-vertex-redBright"></i>
+                <span>Ver Aula Demonstrativa</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCheckoutModal(courseId) {
+      selectedCourseForCheckout = academyCourses.find(c => c.id === courseId);
+      if (!selectedCourseForCheckout) return;
+
+      document.getElementById('checkout-course-title').textContent = selectedCourseForCheckout.title;
+      document.getElementById('checkout-course-price').textContent = selectedCourseForCheckout.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function proceedToInfinitePay() {
+      if (!selectedCourseForCheckout) return;
+      const studentName = document.getElementById('checkout-student-name').value || "Aluno Vertex";
+      const studentWa = document.getElementById('checkout-student-whatsapp').value || "";
+
+      if (studentWa) {
+        crmClients.unshift({
+          id: Date.now(),
+          name: `${studentName} (Aluno Academy)`,
+          whatsapp: studentWa.replace(/\D/g, ''),
+          service: `Curso: ${selectedCourseForCheckout.title}`,
+          budget: selectedCourseForCheckout.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+          address: "Acesso Online - Vertex Academy",
+          date: new Date().toLocaleDateString('pt-BR'),
+          status: "Checkout InfinitePay Iniciado"
+        });
+        if (isAdminAuthenticated) renderCRM();
+      }
+
+      showToast(`Abrindo link InfinitePay: ${selectedCourseForCheckout.infinitePayUrl}`);
+      window.open(selectedCourseForCheckout.infinitePayUrl, '_blank', 'noopener');
+    }
+
+    function simulateCourseUnlocked() {
+      const id = selectedCourseForCheckout ? selectedCourseForCheckout.id : 0;
+      closeCheckoutModal();
+      openClassroomModal(id);
+      showToast("Pagamento aprovado (simulação)! Bem-vindo à sala de aula da Vertex Academy.");
+    }
+
+    function openClassroomModal(courseId) {
+      const course = academyCourses.find(c => c.id === courseId) || academyCourses[0];
+      document.getElementById('classroom-title').textContent = course.title;
+      document.getElementById('classroom-lesson-name').textContent = course.lessons[0];
+
+      const matList = document.getElementById('classroom-materials');
+      matList.innerHTML = course.materials.map(m => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-check text-emerald-400 mt-0.5 shrink-0"></i>
+          <span class="leading-snug">${m}</span>
+        </li>
+      `).join('');
+
+      const lessonsList = document.getElementById('classroom-lessons-list');
+      lessonsList.innerHTML = course.lessons.map((lesson, idx) => `
+        <button type="button" onclick="selectClassroomLesson(this, '${lesson.replace(/'/g, "\\'")}')" class="lesson-item-btn w-full text-left p-3.5 rounded-xl ${idx === 0 ? 'bg-vertex-red text-white shadow-md' : 'bg-vertex-chumboCard hover:bg-white/10 text-gray-300 border border-vertex-chumboBorder'} text-xs font-medium transition flex items-start gap-3">
+          <span class="w-5 h-5 rounded-full ${idx === 0 ? 'bg-white/20 text-white' : 'bg-vertex-red/15 text-vertex-redBright'} flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-play text-[9px] ml-0.5"></i>
+          </span>
+          <span class="leading-relaxed text-left break-words flex-1">${lesson}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('classroom-modal').classList.remove('hidden');
+    }
+
+    function selectClassroomLesson(btnElement, lessonTitle) {
+      document.getElementById('classroom-lesson-name').textContent = lessonTitle;
+
+      document.querySelectorAll('.lesson-item-btn').forEach(btn => {
+        btn.className = 'lesson-item-btn w-full text-left p-3.5 rounded-xl bg-vertex-chumboCard hover:bg-white/10 text-gray-300 border border-vertex-chumboBorder text-xs font-medium transition flex items-start gap-3';
+        const badge = btn.querySelector('span');
+        if (badge) {
+          badge.className = 'w-5 h-5 rounded-full bg-vertex-red/15 text-vertex-redBright flex items-center justify-center shrink-0 mt-0.5';
+        }
+      });
+
+      if (btnElement) {
+        btnElement.className = 'lesson-item-btn w-full text-left p-3.5 rounded-xl bg-vertex-red text-white shadow-md text-xs font-medium transition flex items-start gap-3';
+        const activeBadge = btnElement.querySelector('span');
+        if (activeBadge) {
+          activeBadge.className = 'w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0 mt-0.5';
+        }
+      }
+    }
+
+    function closeClassroomModal() {
+      document.getElementById('classroom-modal').classList.add('hidden');
+    }
+
+    /* ========================================================================
+       7. SISTEMA ADMINISTRATIVO SEPARADO COM LOGIN POR SENHA
+       ======================================================================== */
+    function openAdminGate() {
+      const overlay = document.getElementById('admin-system-overlay');
+      const loginScreen = document.getElementById('admin-login-screen');
+      const dashboardScreen = document.getElementById('admin-dashboard-screen');
+
+      overlay.classList.remove('hidden');
+      if (isAdminAuthenticated) {
+        loginScreen.classList.add('hidden');
+        dashboardScreen.classList.remove('hidden');
+        renderCRM();
+        renderInfinitePayConfig();
+      } else {
+        loginScreen.classList.remove('hidden');
+        dashboardScreen.classList.add('hidden');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      }
+    }
+
+    function closeAdminSystem() {
+      document.getElementById('admin-system-overlay').classList.add('hidden');
+    }
+
+    function lockAdminSession() {
+      isAdminAuthenticated = false;
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-dashboard-screen').classList.add('hidden');
+      document.getElementById('admin-login-screen').classList.remove('hidden');
+      showToast("Sessão administrativa bloqueada.");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-password-input').value;
+      if (entered === adminPassword) {
+        isAdminAuthenticated = true;
+        document.getElementById('admin-login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard-screen').classList.remove('hidden');
+        renderCRM();
+        renderInfinitePayConfig();
+        showToast("Acesso administrativo liberado!");
+      } else {
+        showToast("Senha incorreta! Acesso negado.", true);
+      }
+    }
+
+    function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      const newPwd = document.getElementById('new-admin-password').value.trim();
+      if (newPwd.length >= 4) {
+        adminPassword = newPwd;
+        localStorage.setItem('vertex_admin_pwd', newPwd);
+        e.target.reset();
+        showToast("Senha do administrador atualizada com sucesso!");
+      }
+    }
+
+    function renderCRM() {
+      const list = document.getElementById('crm-clients-list');
+      if (!list) return;
+
+      list.innerHTML = crmClients.map(client => {
+        const cleanPhone = client.whatsapp.startsWith('55') ? client.whatsapp : `55${client.whatsapp}`;
+        const followUpMsg = encodeURIComponent(`Olá ${client.name}, tudo bem? Aqui é o Mateus da Vertex Engenharia! Passando para saber como está o nosso serviço (${client.service}) e se você precisa de mais alguma ajuda.`);
+        const waFollowUpUrl = `https://wa.me/${cleanPhone}?text=${followUpMsg}`;
+
+        return `
+          <div class="p-4 rounded-2xl bg-[#101319] border border-[#2A313F] flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h5 class="font-display font-bold text-sm text-white">${client.name}</h5>
+                  <p class="text-xs text-gray-400">${client.address} • ${client.date}</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/5 border border-[#2A313F] text-gray-200 shrink-0">
+                  ${client.status}
+                </span>
+              </div>
+              <div class="text-xs text-gray-300 space-y-1">
+                <p><strong>Serviço:</strong> ${client.service}</p>
+                <p><strong>Investimento:</strong> <span class="text-vertex-redBright font-bold">${client.budget}</span></p>
+              </div>
+            </div>
+            <div class="pt-1">
+              <a href="${waFollowUpUrl}" target="_blank" rel="noopener" class="btn-uniform w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Enviar Mensagem Pós-Obra no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderInfinitePayConfig() {
+      const container = document.getElementById('infinitepay-links-config');
+      if (!container) return;
+
+      container.innerHTML = academyCourses.map(course => `
+        <div class="p-3.5 rounded-xl bg-[#101319] border border-[#2A313F] space-y-1.5">
+          <label class="block text-xs font-bold text-gray-200">${course.title}</label>
+          <div class="flex gap-2">
+            <input type="url" value="${course.infinitePayUrl}" onchange="updateInfinitePayUrl(${course.id}, this.value)" class="flex-grow px-3 py-2 rounded-lg bg-[#181C24] border border-[#2A313F] text-white text-xs outline-none focus:border-vertex-redBright" />
+            <button type="button" onclick="showToast('Link InfinitePay atualizado!')" class="min-h-[38px] inline-flex items-center justify-center bg-vertex-red hover:bg-vertex-redDark text-white text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">
+              Salvar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateInfinitePayUrl(courseId, newUrl) {
+      const course = academyCourses.find(c => c.id === courseId);
+      if (course) {
+        course.infinitePayUrl = newUrl;
+      }
+    }
+
+    /* ========================================================================
+       8. NOTIFICAÇÃO TOAST AMIGÁVEL
+       ======================================================================== */
+    let toastTimeout;
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+
+      text.textContent = msg;
+      icon.className = `w-8 h-8 rounded-full ${isError ? 'bg-vertex-red' : 'bg-emerald-500'} text-white flex items-center justify-center shrink-0`;
+      icon.innerHTML = isError ? '<i class="fa-solid fa-exclamation"></i>' : '<i class="fa-solid fa-check"></i>';
+
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInstagramFeed();
+      renderCourses();
+      navigateTo('inicio');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administração | Vertex Engenharia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body class="theme-light admin-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
+            <path d="M18 42L44 22" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M22 47L48 27" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M20 24L40 46" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M32 10C27.58 10 24 13.58 24 18C24 23.75 32 31 32 31C32 31 40 23.75 40 18C40 13.58 36.42 10 32 10Z" fill="#D9381E" />
+            <circle cx="32" cy="18" r="3.4" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Vertex Engenharia</strong>
+          <small>Painel Administrativo</small>
+        </span>
+      </a>
+
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-outline-light btn-uniform">Voltar ao Site</a>
+        <button type="button" class="btn btn-secondary btn-uniform" id="adminLogoutBtn" style="display: none;">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <!-- TELA DE LOGIN DO ADMINISTRADOR -->
+    <section id="adminLoginBox" class="form-card narrow-container">
+      <span class="section-eyebrow">ACESSO RESTRITO</span>
+      <h1>Entrar na Administração</h1>
+      <p class="card-subtitle">Gerencie clientes, acompanhamento pós-obra, amostras do Instagram e links da InfinitePay.</p>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="adminPassInput">Senha de administrador</label>
+          <input type="password" id="adminPassInput" placeholder="Digite sua senha" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-uniform btn-full">Acessar Painel</button>
+        <div class="form-feedback" id="adminLoginFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- ÁREA PROTEGIDA -->
+    <section id="adminDashboard" style="display: none;">
+      <div class="admin-top-bar">
+        <div>
+          <span class="section-eyebrow">GESTÃO INTERNA</span>
+          <h1>Painel de Controle Vertex</h1>
+        </div>
+        <div class="admin-tabs">
+          <button type="button" class="btn btn-primary btn-uniform admin-tab-btn active" data-admin-tab="crm">CRM &amp; Pós-Obra</button>
+          <button type="button" class="btn btn-outline btn-uniform admin-tab-btn" data-admin-tab="instagram">Amostras Instagram</button>
+          <button type="button" class="btn btn-outline btn-uniform admin-tab-btn" data-admin-tab="infinitepay">Links InfinitePay</button>
+          <button type="button" class="btn btn-outline btn-uniform admin-tab-btn" data-admin-tab="seguranca">Senha &amp; Supabase</button>
+        </div>
+      </div>
+
+      <!-- ABA 1: CRM E PÓS-OBRA -->
+      <div id="admin-tab-crm" class="admin-panel active">
+        <div class="two-col-grid">
+          <div class="form-card">
+            <h2>Clientes &amp; Orçamentos</h2>
+            <p class="card-subtitle">Envie mensagem de acompanhamento no WhatsApp para saber como está o serviço realizado.</p>
+            <div id="adminLeadsList" class="admin-stack-list"></div>
+          </div>
+
+          <div class="form-card">
+            <h2>Candidatos (Vagas)</h2>
+            <p class="card-subtitle">Profissionais cadastrados na página Vagas.</p>
+            <div id="adminCandidatesList" class="admin-stack-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 2: AMOSTRAS DO INSTAGRAM -->
+      <div id="admin-tab-instagram" class="admin-panel">
+        <div class="two-col-grid">
+          <form id="addShowcaseForm" class="form-card" novalidate>
+            <h2>Adicionar Amostra de Trabalho</h2>
+            <div class="form-group">
+              <label for="postCategory">Categoria</label>
+              <input type="text" id="postCategory" placeholder="Ex.: Drywall & Iluminação" required />
+            </div>
+            <div class="form-group">
+              <label for="postTitle">Título da obra ou dica</label>
+              <input type="text" id="postTitle" placeholder="Ex.: Rebaixamento com sanca e fita LED" required />
+            </div>
+            <div class="form-group">
+              <label for="postCaption">Descrição curta</label>
+              <textarea id="postCaption" rows="3" placeholder="Ex.: Execução limpa com acabamento nivelado." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="postUrl">Link da publicação no Instagram</label>
+              <input type="url" id="postUrl" value="https://www.instagram.com/vertexarquiteturaengenharia/" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-uniform btn-full">Salvar Amostra</button>
+            <div class="form-feedback" id="showcaseFeedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="form-card">
+            <h2>Amostras Ativas na Página Inicial</h2>
+            <div id="adminShowcaseList" class="admin-stack-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: LINKS INFINITEPAY -->
+      <div id="admin-tab-infinitepay" class="admin-panel">
+        <form id="infinitePayForm" class="form-card narrow-container" novalidate>
+          <h2>Links de Pagamento InfinitePay (Vertex Academy)</h2>
+          <p class="card-subtitle">Cole aqui os links gerados na sua conta InfinitePay para cada curso.</p>
+
+          <div class="form-group">
+            <label for="linkEletrica">Elétrica Residencial &amp; Tomadas</label>
+            <input type="url" id="linkEletrica" placeholder="https://checkout.infinitepay.io/..." />
+          </div>
+          <div class="form-group">
+            <label for="linkPintura">Pintura &amp; Massa Corrida na Prática</label>
+            <input type="url" id="linkPintura" placeholder="https://checkout.infinitepay.io/..." />
+          </div>
+          <div class="form-group">
+            <label for="linkDrywall">Drywall, Sancas &amp; Cortineiros</label>
+            <input type="url" id="linkDrywall" placeholder="https://checkout.infinitepay.io/..." />
+          </div>
+          <div class="form-group">
+            <label for="linkHidraulica">Hidráulica Básica &amp; Reparos</label>
+            <input type="url" id="linkHidraulica" placeholder="https://checkout.infinitepay.io/..." />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-uniform btn-full">Salvar Links InfinitePay</button>
+          <div class="form-feedback" id="infinitePayFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- ABA 4: SENHA & SUPABASE -->
+      <div id="admin-tab-seguranca" class="admin-panel">
+        <div class="two-col-grid">
+          <form id="changePasswordForm" class="form-card" novalidate>
+            <h2>Alterar Senha do Painel</h2>
+            <div class="form-group">
+              <label for="newAdminPass">Nova senha</label>
+              <input type="password" id="newAdminPass" placeholder="Mínimo de 6 caracteres" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-uniform btn-full">Atualizar Senha</button>
+            <div class="form-feedback" id="passwordFeedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <form id="supabaseConfigForm" class="form-card" novalidate>
+            <h2>Conexão Supabase</h2>
+            <p class="card-subtitle">Opcionalmente informe URL e chave pública Anon Key do seu projeto Supabase.</p>
+            <div class="form-group">
+              <label for="sbUrlInput">Project URL</label>
+              <input type="url" id="sbUrlInput" placeholder="https://seu-projeto.supabase.co" />
+            </div>
+            <div class="form-group">
+              <label for="sbKeyInput">Anon Public Key</label>
+              <input type="text" id="sbKeyInput" placeholder="eyJhbGciOi..." />
+            </div>
+            <button type="submit" class="btn btn-primary btn-uniform btn-full">Salvar Configuração Supabase</button>
+            <div class="form-feedback" id="supabaseFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertex Engenharia | Construções, Reformas & Vertex Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body class="theme-light">
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" data-nav="inicio">
+        <span class="brand-logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
+            <path d="M18 42L44 22" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M22 47L48 27" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M20 24L40 46" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M32 10C27.58 10 24 13.58 24 18C24 23.75 32 31 32 31C32 31 40 23.75 40 18C40 13.58 36.42 10 32 10Z" fill="#D9381E" />
+            <circle cx="32" cy="18" r="3.4" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Vertex Engenharia</strong>
+          <small>Construções e reformas</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-link active" data-nav="inicio">Início</button>
+        <button type="button" class="nav-link" data-nav="especialidades">Especialidades</button>
+        <button type="button" class="nav-link" data-nav="planos">Planos</button>
+        <button type="button" class="nav-link" data-nav="orcamento">Orçamento</button>
+        <button type="button" class="nav-link" data-nav="vagas">Vagas</button>
+        <button type="button" class="nav-link nav-academy" data-nav="academy">Vertex Academy</button>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button type="button" class="mobile-nav-link active" data-nav="inicio">Início</button>
+      <button type="button" class="mobile-nav-link" data-nav="especialidades">Especialidades</button>
+      <button type="button" class="mobile-nav-link" data-nav="planos">Planos</button>
+      <button type="button" class="mobile-nav-link" data-nav="orcamento">Orçamento</button>
+      <button type="button" class="mobile-nav-link" data-nav="vagas">Vagas</button>
+      <button type="button" class="mobile-nav-link" data-nav="academy">Vertex Academy</button>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- PÁGINA 1: INÍCIO -->
+    <section id="page-inicio" class="page-view active">
+      <div class="hero-band arch-bg-grid">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Sua obra com alta qualidade, rigor técnico e acabamento impecável.</h1>
+            <p class="hero-lead">
+              Trazemos a experiência de grandes obras executadas em <strong>Portugal</strong> diretamente para o seu imóvel em Teresópolis e região. Do drywall e sanca iluminada ao porcelanato, alvenaria, elétrica e hidráulica.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-uniform" data-nav="orcamento">Solicitar Orçamento</button>
+              <button type="button" class="btn btn-secondary btn-uniform" data-nav="planos">Ver Planos</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>Europa</strong>
+                <span>Experiência em Portugal</span>
+              </div>
+              <div class="metric-item">
+                <strong>6+</strong>
+                <span>Especialidades técnicas</span>
+              </div>
+              <div class="metric-item">
+                <strong>RJ</strong>
+                <span>Teresópolis e região</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase-card arch-blueprint-card">
+            <div class="blueprint-header">
+              <span class="blueprint-tag">PADRÃO DE EXECUÇÃO</span>
+              <span class="blueprint-code">VX-PT-BR</span>
+            </div>
+            <h2>Trajetória Internacional em Portugal</h2>
+            <p>
+              Nossa equipe acumula vivência prática em obras exigentes na Europa, incluindo a construção da <strong>concessionária da Mercedes-Benz</strong> e projetos em parceria com a <strong>Casais</strong> e a <strong>Teaga</strong> — padrão que agora aplicamos em residências e comércios no Brasil.
+            </p>
+            <ul class="check-list">
+              <li>Leitura técnica, prumo, esquadro e nivelamento de precisão</li>
+              <li>Execução limpa, organizada e compromisso com prazos</li>
+              <li>Atendimento direto com acompanhamento de cada etapa</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-uniform btn-full" data-nav="especialidades">
+              Conhecer Especialidades
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-band">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-eyebrow">SOBRE NÓS</span>
+            <h2>Engenharia e execução com base europeia no Brasil</h2>
+            <p>
+              Unimos vivência internacional em grandes estruturas e acabamentos à agilidade de uma equipe próxima, transparente e focada no resultado final.
+            </p>
+          </div>
+          <div class="three-col-grid">
+            <article class="info-card">
+              <h3>Concessionária Mercedes-Benz</h3>
+              <p>Atuação em obra de alto padrão construtivo em Portugal, com exigência rigorosa de acabamento, alinhamento e segurança.</p>
+            </article>
+            <article class="info-card">
+              <h3>Projetos Casais &amp; Teaga</h3>
+              <p>Experiência em canteiros estruturados ao lado de construtoras de referência internacional, elevando o nível dos processos em campo.</p>
+            </article>
+            <article class="info-card">
+              <h3>Chegada ao Brasil</h3>
+              <p>Agora iniciamos nossa atuação focada no Brasil, entregando soluções completas de construção, reforma e capacitação prática.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="instagram-band arch-bg-lines">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-eyebrow">@VERTEXARQUITETURAENGENHARIA</span>
+            <h2>Amostras de Trabalhos Recentes</h2>
+            <p>
+              Veja registros reais do nosso dia a dia em obras, acabamentos, instalações e dicas técnicas. Clique em qualquer trabalho para pedir um orçamento parecido no WhatsApp.
+            </p>
+          </div>
+
+          <div class="portfolio-grid" id="instagramShowcaseGrid"></div>
+
+          <div class="center-cta">
+            <a href="https://www.instagram.com/vertexarquiteturaengenharia/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-uniform">
+              Abrir Perfil no Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 2: ESPECIALIDADES -->
+    <section id="page-especialidades" class="page-view">
+      <div class="page-hero arch-bg-grid">
+        <div class="container">
+          <span class="section-eyebrow">O QUE FAZEMOS</span>
+          <h1>Especialidades Vertex Engenharia</h1>
+          <p>Serviços executados com rigor técnico, ferramentas profissionais e atenção aos detalhes em cada ambiente.</p>
+        </div>
+      </div>
+
+      <div class="container page-section">
+        <div class="specialties-grid" id="specialtiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: PLANOS -->
+    <section id="page-planos" class="page-view">
+      <div class="page-hero arch-bg-lines">
+        <div class="container">
+          <span class="section-eyebrow">SOLUÇÕES ESTRUTURADAS</span>
+          <h1>Planos de Obras &amp; Reformas</h1>
+          <p>Escolha um pacote base para orientar seu atendimento ou personalize cada detalhe no formulário de orçamento.</p>
+        </div>
+      </div>
+
+      <div class="container page-section">
+        <div class="plans-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 4: ORÇAMENTO -->
+    <section id="page-orcamento" class="page-view">
+      <div class="page-hero arch-bg-grid">
+        <div class="container">
+          <span class="section-eyebrow">CONTRATAÇÃO DE SERVIÇOS</span>
+          <h1>Solicitar Orçamento</h1>
+          <p>Informe os detalhes do local, o serviço desejado e sua faixa de investimento para montarmos uma proposta alinhada ao seu projeto.</p>
+        </div>
+      </div>
+
+      <div class="container page-section narrow-container">
+        <form id="budgetForm" class="form-card" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="budgetName">Nome completo *</label>
+              <input type="text" id="budgetName" name="nome" placeholder="Ex.: Mariana Lopes" required />
+            </div>
+            <div class="form-group">
+              <label for="budgetPhone">WhatsApp / Telefone *</label>
+              <input type="tel" id="budgetPhone" name="telefone" placeholder="(21) 99999-0000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="budgetAddress">Endereço do local da obra *</label>
+            <input type="text" id="budgetAddress" name="endereco" placeholder="Ex.: Rua das Flores, 240 - Centro, Teresópolis - RJ" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="budgetServiceType">Tipo de trabalho *</label>
+              <select id="budgetServiceType" name="tipo_trabalho" required>
+                <option value="">Selecione o serviço</option>
+                <option value="Pisos, Cerâmicas e Porcelanato">Pisos, Cerâmicas e Porcelanato</option>
+                <option value="Gesso Drywall, Sancas e Cortineiros">Gesso Drywall, Sancas e Cortineiros</option>
+                <option value="Demolição e Retirada de Entulho">Demolição e Retirada de Entulho</option>
+                <option value="Encanamento e Tubulações">Encanamento e Tubulações</option>
+                <option value="Construções em Alvenaria">Construções em Alvenaria</option>
+                <option value="Pintura e Reparos">Pintura e Reparos</option>
+                <option value="Pacote Renovação Rápida">Pacote Renovação Rápida</option>
+                <option value="Pacote Acabamento & Drywall">Pacote Acabamento &amp; Drywall</option>
+                <option value="Pacote Obra & Reforma Completa">Pacote Obra &amp; Reforma Completa</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="budgetAmountRange">Valor disponível para gastar *</label>
+              <select id="budgetAmountRange" name="valor_disponivel" required>
+                <option value="">Selecione a faixa de valor</option>
+                <option value="Até R$ 2.500">Até R$ 2.500</option>
+                <option value="R$ 2.500 a R$ 6.000">R$ 2.500 a R$ 6.000</option>
+                <option value="R$ 6.000 a R$ 15.000">R$ 6.000 a R$ 15.000</option>
+                <option value="R$ 15.000 a R$ 35.000">R$ 15.000 a R$ 35.000</option>
+                <option value="Acima de R$ 35.000">Acima de R$ 35.000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="budgetPhotos">Fotos do local onde será realizado o trabalho</label>
+            <input type="file" id="budgetPhotos" name="fotos_local" accept="image/*" multiple />
+            <small class="field-hint">Você pode selecionar uma ou mais fotos do ambiente atual.</small>
+            <div class="photo-preview-list" id="budgetPhotoPreview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="budgetMessage">Mensagem e detalhes do projeto</label>
+            <textarea id="budgetMessage" name="mensagem" rows="4" placeholder="Descreva medidas aproximadas, prazos desejados ou observações importantes..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-uniform btn-full">Enviar Pedido de Orçamento</button>
+
+          <div class="form-feedback" id="budgetFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PÁGINA 5: VAGAS -->
+    <section id="page-vagas" class="page-view">
+      <div class="page-hero arch-bg-lines">
+        <div class="container">
+          <span class="section-eyebrow">EQUIPE VERTEX</span>
+          <h1>Trabalhe Conosco</h1>
+          <p>Faça seu cadastro e marque as frentes de serviço em que você possui experiência prática.</p>
+        </div>
+      </div>
+
+      <div class="container page-section narrow-container">
+        <form id="careersForm" class="form-card" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="careerName">Nome completo *</label>
+              <input type="text" id="careerName" name="nome" placeholder="Ex.: Carlos Eduardo" required />
+            </div>
+            <div class="form-group">
+              <label for="careerPhone">WhatsApp para contato *</label>
+              <input type="tel" id="careerPhone" name="telefone" placeholder="(21) 98888-0000" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="careerNeighborhood">Bairro / Cidade *</label>
+              <input type="text" id="careerNeighborhood" name="bairro_cidade" placeholder="Ex.: Meudon, Teresópolis - RJ" required />
+            </div>
+            <div class="form-group">
+              <label for="careerExperience">Tempo de experiência *</label>
+              <select id="careerExperience" name="experiencia" required>
+                <option value="">Selecione</option>
+                <option value="Menos de 1 ano">Menos de 1 ano</option>
+                <option value="1 a 3 anos">1 a 3 anos</option>
+                <option value="3 a 5 anos">3 a 5 anos</option>
+                <option value="Mais de 5 anos">Mais de 5 anos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="group-label">Especialidades de atuação *</span>
+            <div class="checkbox-grid">
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Colocação de pisos, cerâmicas, azulejos e porcelanato" />
+                <span>Pisos, cerâmicas, azulejos e porcelanato</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Tetos e paredes em gesso drywall (rebaixamento, sancas, cortineiros)" />
+                <span>Drywall: rebaixamento, sancas e cortineiros</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Demolição e retirada de entulho" />
+                <span>Demolição e retirada de entulho</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Encanamento e tubulações" />
+                <span>Encanamento e tubulações</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Construções em alvenaria" />
+                <span>Construções em alvenaria</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" name="especialidades" value="Pintura e reparos" />
+                <span>Pintura e reparos</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="careerNotes">Ferramentas próprias e observações</label>
+            <textarea id="careerNotes" name="observacoes" rows="3" placeholder="Informe ferramentas próprias, disponibilidade de horários ou referências..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-uniform btn-full">Enviar Cadastro</button>
+
+          <div class="form-feedback" id="careersFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PÁGINA 6: VERTEX ACADEMY -->
+    <section id="page-academy" class="page-view">
+      <div class="academy-hero">
+        <div class="container">
+          <span class="academy-pill">ESCOLA VIRTUAL PRÁTICA</span>
+          <h1>Vertex Academy</h1>
+          <p>
+            Aprenda a executar reparos e acabamentos por conta própria com aulas práticas em vídeo e lista completa de materiais antes de comprar na loja.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-section">
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SALA DE AULA VIRTUAL -->
+  <div class="modal-backdrop" id="classroomModal" aria-hidden="true">
+    <div class="modal-panel academy-modal" role="dialog" aria-modal="true" aria-labelledby="classroomCourseTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">SALA VIRTUAL</span>
+          <h2 id="classroomCourseTitle">Curso</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeClassroomModal" aria-label="Fechar sala de aula">✕</button>
+      </div>
+
+      <div class="classroom-layout">
+        <div class="classroom-main">
+          <div class="video-player-box" id="lessonVideoStage"></div>
+          <div class="materials-box">
+            <div class="materials-header">
+              <span class="materials-icon" aria-hidden="true">🧰</span>
+              <h3>Lista de Materiais para Comprar na Loja</h3>
+            </div>
+            <ul class="materials-list" id="lessonMaterialsList"></ul>
+          </div>
+        </div>
+
+        <aside class="classroom-sidebar">
+          <h3>Módulos do Curso</h3>
+          <div class="modules-list" id="courseModulesList"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHECKOUT INFINITEPAY -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-panel academy-modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge">PAGAMENTO SEGURO</span>
+          <h2 id="checkoutTitle">Finalizar Inscrição</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCheckoutModal" aria-label="Fechar checkout">✕</button>
+      </div>
+
+      <div class="checkout-summary">
+        <div>
+          <span class="checkout-label">Curso selecionado</span>
+          <strong id="checkoutCourseName">Curso</strong>
+        </div>
+        <div class="checkout-price-box">
+          <span class="checkout-label">Investimento</span>
+          <strong id="checkoutCoursePrice">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="studentName">Seu nome completo *</label>
+          <input type="text" id="studentName" required placeholder="Ex.: Rafael Almeida" />
+        </div>
+        <div class="form-group">
+          <label for="studentEmail">Seu e-mail para acesso *</label>
+          <input type="email" id="studentEmail" required placeholder="Ex.: rafael@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="studentWhatsapp">Seu WhatsApp *</label>
+          <input type="tel" id="studentWhatsapp" required placeholder="(21) 99999-0000" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-uniform btn-full" id="confirmCheckoutBtn">
+          Ir para Pagamento no Cartão (InfinitePay)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!%20Gostaria%20de%20atendimento."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    aria-label="Falar com a Vertex Engenharia no WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.73 6.49L3.25 28.75l6.45-1.45A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.56 18.42c-.32.9-1.86 1.72-2.56 1.83-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.46-6.47-5.71-.19-.25-1.54-2.05-1.54-3.91 0-1.86.98-2.77 1.32-3.15.35-.38.76-.47 1.01-.47.25 0 .5.01.72.02.23.01.54-.09.84.64.31.75 1.06 2.59 1.15 2.78.09.19.15.41.03.66-.12.25-.18.41-.37.63-.19.22-.39.49-.56.66-.19.19-.38.39-.16.77.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.09.22-.25.95-1.11 1.2-1.49.25-.38.5-.31.84-.19.35.12 2.2 1.04 2.58 1.23.38.19.63.28.72.44.09.16.09.92-.23 1.82z" />
+    </svg>
+  </a>
+
+  <!-- RODAPÉ COM GOOGLE MAPS -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+              <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
+              <path d="M18 42L44 22" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M22 47L48 27" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M20 24L40 46" stroke="#D9381E" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M32 10C27.58 10 24 13.58 24 18C24 23.75 32 31 32 31C32 31 40 23.75 40 18C40 13.58 36.42 10 32 10Z" fill="#D9381E" />
+              <circle cx="32" cy="18" r="3.4" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <div>
+            <strong>Vertex Engenharia</strong>
+            <span>Construções e reformas</span>
+          </div>
+        </div>
+        <p class="footer-address">
+          Rua Caetés 197 - Meudon<br />
+          Teresópolis - RJ, CEP 25954-170
+        </p>
+        <div class="footer-social-links">
+          <a href="https://wa.me/5521968313883?text=Ol%C3%A1%20Vertex%20Engenharia!" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-uniform">
+            Falar no WhatsApp
+          </a>
+          <a href="https://www.instagram.com/vertexarquiteturaengenharia/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-uniform">
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h3>Navegação</h3>
+        <button type="button" class="footer-link-btn" data-nav="inicio">Início</button>
+        <button type="button" class="footer-link-btn" data-nav="especialidades">Especialidades</button>
+        <button type="button" class="footer-link-btn" data-nav="planos">Planos</button>
+        <button type="button" class="footer-link-btn" data-nav="orcamento">Orçamento</button>
+        <button type="button" class="footer-link-btn" data-nav="vagas">Vagas</button>
+        <button type="button" class="footer-link-btn" data-nav="academy">Vertex Academy</button>
+      </div>
+
+      <div class="footer-map-col">
+        <h3>Localização</h3>
+        <div class="map-frame-wrapper">
+          <iframe
+            title="Mapa da Vertex Engenharia - Rua Caetés 197, Meudon, Teresópolis - RJ"
+            src="https://maps.google.com/maps?q=Rua%20Caet%C3%A9s%20197%2C%20Meudon%2C%20Teres%C3%B3polis%20-%20RJ&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="currentYear"></span> Vertex Engenharia. Todos os direitos reservados.</span>
+        <a href="admin.html" class="admin-discrete-link">Administração</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
