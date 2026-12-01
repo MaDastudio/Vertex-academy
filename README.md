@@ -57,3 +57,4 @@ create policy "Permitir insercao publica candidatos"
 
 3. Em **Project Settings > API**, copie a **Project URL** e a **anon public** key.
 4. Abra `admin.html`, faça login, vá na aba **Senha & Supabase**, cole a URL e a chave e clique em **Salvar Configuração Supabase**.
+senha de acesso a área administrativa: vertex2026
